@@ -104,30 +104,49 @@ export function MenuTab({
     [items]
   );
 
-  // Build circular photo category strip from live menu categories + real dish WebP thumbnails
+  // Build circular photo category strip with distinct WebP food thumbnails per circle
   const visualCategories = useMemo(() => {
+    const usedImages = new Set<string>();
+    const pickDistinct = (candidates: Array<string | null | undefined>, fallback: string): string => {
+      for (const img of candidates) {
+        if (img && !usedImages.has(img)) {
+          usedImages.add(img);
+          return img;
+        }
+      }
+      usedImages.add(fallback);
+      return fallback;
+    };
+
+    const allImg = pickDistinct(
+      [
+        items.find((i) => i.image_url?.includes("grilled-fish"))?.image_url,
+        items.find((i) => i.is_available && i.image_url)?.image_url,
+      ],
+      "/images/menu/grilled-fish.webp"
+    );
+
     const list: Array<{ id: string; label: string; image: string }> = [
-      {
-        id: "all",
-        label: "All",
-        image:
-          items.find((i) => i.is_available && i.image_url)?.image_url ||
-          "/images/menu/grilled-prawns.webp",
-      },
+      { id: "all", label: "All", image: allImg },
     ];
+
     if (specials.length > 0) {
-      list.push({
-        id: "specials",
-        label: "Specials",
-        image:
-          specials.find((i) => i.image_url)?.image_url ||
-          "/images/menu/sunset-mocktail.webp",
-      });
+      const specialImg = pickDistinct(
+        [
+          specials.find((i) => i.image_url?.includes("sunset-mocktail"))?.image_url,
+          ...specials.map((i) => i.image_url),
+        ],
+        "/images/menu/sunset-mocktail.webp"
+      );
+      list.push({ id: "specials", label: "Specials", image: specialImg });
     }
+
     for (const cat of categories) {
-      const catImg =
-        items.find((i) => i.category_id === cat.id && i.image_url)?.image_url ||
-        "/images/menu/peri-peri-chicken.webp";
+      const catItems = items.filter((i) => i.category_id === cat.id);
+      const catImg = pickDistinct(
+        catItems.map((i) => i.image_url),
+        catItems.find((i) => i.image_url)?.image_url || "/images/menu/peri-peri-chicken.webp"
+      );
       list.push({
         id: cat.id,
         label: shortenCategoryLabel(cat.name),
@@ -225,7 +244,7 @@ export function MenuTab({
                     Live
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-[#fed7aa]">
+                <p className="mt-1 whitespace-nowrap text-[10px] tracking-tight text-[#fed7aa]">
                   Good Food · Sea Views · Sunset Hues
                 </p>
               </div>

@@ -222,21 +222,21 @@ export function DishDetailSheet({
                     key={p.id}
                     type="button"
                     onClick={() => onSelectItem(p)}
-                    className="flex w-44 shrink-0 items-center gap-2.5 rounded-2xl border border-[#1f2937]/10 bg-[#fff7ed]/60 p-2 text-left transition-colors hover:border-[#b93815]/40 hover:bg-[#fff7ed]"
+                    className="flex w-52 shrink-0 items-center gap-3 rounded-2xl border border-[#1f2937]/10 bg-[#fff7ed]/60 p-2.5 text-left transition-colors hover:border-[#b93815]/40 hover:bg-[#fff7ed]"
                   >
                     {p.image_url && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={p.image_url}
                         alt={p.name}
-                        className="h-12 w-12 shrink-0 rounded-xl object-cover"
+                        className="h-14 w-14 shrink-0 rounded-xl object-cover"
                       />
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-[#1f2937]">
+                      <p className="line-clamp-2 text-xs font-semibold leading-snug text-[#1f2937]">
                         {p.name}
                       </p>
-                      <p className="mt-0.5 text-xs font-medium tabular-nums text-[#b93815]">
+                      <p className="mt-1 text-xs font-semibold tabular-nums text-[#b93815]">
                         {formatInr(p.price_inr)}
                       </p>
                     </div>
