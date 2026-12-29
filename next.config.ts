@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  serverExternalPackages: ["pg", "sharp", "ioredis"],
+  serverExternalPackages: ["pg", "sharp", "ioredis", "@electric-sql/pglite"],
   turbopack: {
     rules: {
       "*.css": {

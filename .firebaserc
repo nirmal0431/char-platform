@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "char-chennai-app",
+    "production": "char-chennai-app"
+  }
+}

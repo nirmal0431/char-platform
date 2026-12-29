@@ -1,5 +1,4 @@
-import { PoolClient } from "pg";
-import { query } from "@/db";
+import { type DbQueryable, query } from "@/db";
 import { maskStoredPhone } from "./phone";
 import type { LoyaltySettingsDTO, MemberCardDTO, VoucherDTO } from "./types";
 
@@ -21,7 +20,7 @@ interface MemberRow {
 }
 
 export async function getLoyaltySettings(
-  client?: PoolClient
+  client?: DbQueryable
 ): Promise<LoyaltySettingsDTO> {
   const exec = client ? client.query.bind(client) : query;
   const res = await exec<LoyaltySettingsDTO>(
@@ -71,7 +70,7 @@ export function computeCooldown(
 
 export async function buildMemberCard(
   memberRow: MemberRow,
-  client?: PoolClient
+  client?: DbQueryable
 ): Promise<MemberCardDTO> {
   const exec = client ? client.query.bind(client) : query;
 
