@@ -15,6 +15,11 @@
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
+:root {
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -38,4 +43,152 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* 1. Line Hand-Off: underline enters from left, exits cleanly to the right */
+.char-line-handoff {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.char-line-handoff::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 340ms var(--ease-spring);
+}
+
+.char-line-handoff:hover::after,
+.char-line-handoff:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* 2. Row Inset: tactile inward shift + subtle left ember accent */
+.char-row-inset {
+  position: relative;
+  transition:
+    transform 260ms var(--ease-spring),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 260ms var(--ease-spring);
+}
+
+.char-row-inset::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16%;
+  bottom: 16%;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background-color: #b93815;
+  transform: scaleY(0);
+  opacity: 0;
+  transition:
+    transform 260ms var(--ease-spring),
+    opacity 200ms ease;
+}
+
+.char-row-inset:hover {
+  transform: translateX(4px);
+  box-shadow: inset 0 0 0 1px rgba(185, 56, 21, 0.14), 0 4px 14px -6px rgba(185, 56, 21, 0.12);
+}
+
+.char-row-inset:hover::before {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.char-row-inset:active {
+  transform: translateX(2px) scale(0.992);
+}
+
+/* 3. Widening Ticket: hovered/active card widens smoothly while siblings make room */
+.char-ticket-card {
+  transition:
+    flex-grow 420ms var(--ease-spring),
+    width 420ms var(--ease-spring),
+    transform 320ms var(--ease-spring),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 320ms var(--ease-spring);
+}
+
+/* 4. Dial Step: tactile spring step feedback */
+.char-dial-step {
+  transition:
+    transform 320ms var(--ease-spring),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.char-dial-step:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.char-dial-step:active {
+  transform: scale(0.96);
+}
+
+/* 5. Progress Strip: eased horizontal progress bar */
+.char-progress-fill {
+  transition: width 520ms var(--ease-spring);
+}
+
+/* 6. Shortening Burger: asymmetric hover shortening + crisp open morph */
+.char-burger-line {
+  display: block;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition:
+    width 260ms var(--ease-spring),
+    transform 280ms var(--ease-spring),
+    opacity 180ms ease;
+}
+
+.char-burger:hover .char-burger-mid {
+  width: 12px;
+}
+
+.char-burger:hover .char-burger-bot {
+  width: 15px;
+}
+
+/* 7. Plus-to-Minus Morph */
+.char-pm-v {
+  transform-origin: center;
+  transition:
+    transform 300ms var(--ease-spring),
+    opacity 220ms ease;
+}
+
+.char-pm-h {
+  transform-origin: center;
+  transition: transform 300ms var(--ease-spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .char-line-handoff::after,
+  .char-row-inset,
+  .char-row-inset::before,
+  .char-ticket-card,
+  .char-dial-step,
+  .char-progress-fill,
+  .char-burger-line,
+  .char-pm-v,
+  .char-pm-h {
+    transition: none !important;
+  }
 }

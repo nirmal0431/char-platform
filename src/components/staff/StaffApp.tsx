@@ -13,6 +13,7 @@ import {
   Ticket,
 } from "lucide-react";
 import { CharLogo } from "@/components/CharLogo";
+import { TiltCard } from "@/components/ui/MicroInteractions";
 import { formatInr, formatIstDate, formatIstDateTime } from "@/lib/time";
 import type { AuthSession, MemberCardDTO } from "@/lib/types";
 import { QrScannerModal } from "./QrScannerModal";
@@ -362,7 +363,10 @@ export function StaffApp() {
         {/* Member Card + Actions */}
         {member && (
           <section className="space-y-4">
-            <div className="rounded-3xl border border-[#fed7aa] bg-white p-5 shadow-xs space-y-4">
+            <TiltCard
+              maxTilt={3.5}
+              className="rounded-3xl border border-[#fed7aa] bg-white p-5 shadow-xs space-y-4"
+            >
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <span className="font-mono text-xs font-bold text-[#b93815]">
@@ -381,6 +385,23 @@ export function StaffApp() {
                     Visits
                   </p>
                 </div>
+              </div>
+
+              {/* Animated Visit Progress Strip */}
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#fed7aa]/50">
+                <div
+                  className="char-progress-fill h-full rounded-full bg-gradient-to-r from-[#b93815] to-[#0f766e]"
+                  style={{
+                    width: `${Math.min(
+                      100,
+                      Math.round(
+                        (member.current_visits /
+                          Math.max(member.settings.visits_required, 1)) *
+                          100
+                      )
+                    )}%`,
+                  }}
+                />
               </div>
 
               {/* Cooldown & Last Visit Status */}
@@ -459,7 +480,7 @@ export function StaffApp() {
                   id="staff-add-visit-btn"
                   type="submit"
                   disabled={actionBusy || !member.cooldown?.eligible}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#b93815] py-3 text-sm font-semibold text-white transition hover:bg-[#9a2d10] disabled:opacity-50"
+                  className="char-dial-step flex w-full items-center justify-center gap-2 rounded-2xl bg-[#b93815] py-3 text-sm font-semibold text-white hover:bg-[#9a2d10] disabled:opacity-50"
                 >
                   <PlusCircle className="h-4 w-4" />
                   <span>
@@ -472,7 +493,7 @@ export function StaffApp() {
                   </span>
                 </button>
               </form>
-            </div>
+            </TiltCard>
 
             {/* Active Vouchers Redemption */}
             <div className="rounded-3xl border border-[#99f6e4] bg-[#f0fdfa] p-5 space-y-3">
@@ -495,7 +516,7 @@ export function StaffApp() {
                   {activeVouchers.map((v) => (
                     <div
                       key={v.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#99f6e4] bg-white p-3.5"
+                      className="char-row-inset flex items-center justify-between gap-3 rounded-2xl border border-[#99f6e4] bg-white p-3.5"
                     >
                       <div>
                         <p className="flex items-center gap-1.5 text-sm font-bold text-[#1f2937]">

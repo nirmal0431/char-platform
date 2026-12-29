@@ -11,6 +11,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { CharLogo } from "@/components/CharLogo";
+import { PlusMinusIcon, TiltCard } from "@/components/ui/MicroInteractions";
 import { trackGuestEvent } from "@/lib/analytics-client";
 import { formatInr, formatIstDate } from "@/lib/time";
 import type { MemberCardDTO } from "@/lib/types";
@@ -63,6 +64,7 @@ export function OffersTab({
   const [birthDay, setBirthDay] = useState("");
   const [birthMonth, setBirthMonth] = useState("");
   const [whatsappOptIn, setWhatsappOptIn] = useState(false);
+  const [pastVouchersOpen, setPastVouchersOpen] = useState(false);
 
   const renderMemberQr = useCallback(async (memberCode: string) => {
     try {
@@ -390,13 +392,20 @@ export function OffersTab({
 
   const visitsRequired = member.settings.visits_required;
   const remaining = Math.max(visitsRequired - member.current_visits, 0);
+  const progressPct = Math.min(
+    100,
+    Math.round((member.current_visits / Math.max(visitsRequired, 1)) * 100)
+  );
   const activeVouchers = member.vouchers.filter((v) => v.status === "active");
   const pastVouchers = member.vouchers.filter((v) => v.status !== "active");
 
   return (
     <div className="space-y-5 pb-4">
-      {/* Member Pass + Dynamic Opaque QR */}
-      <div className="overflow-hidden rounded-3xl border border-[#fed7aa] bg-[#fff7ed] shadow-xs">
+      {/* Member Pass + Dynamic Opaque QR with Subtle 3D Cursor Tilt */}
+      <TiltCard
+        maxTilt={4.5}
+        className="overflow-hidden rounded-3xl border border-[#fed7aa] bg-[#fff7ed] shadow-sm"
+      >
         <div className="bg-[#b93815] px-5 py-4 text-white">
           <div className="flex items-center justify-between">
             <div>
@@ -411,7 +420,7 @@ export function OffersTab({
               type="button"
               onClick={() => void fetchMemberByCode(member.member_code, true)}
               disabled={refreshing}
-              className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white hover:bg-white/25"
+              className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/25"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -432,7 +441,7 @@ export function OffersTab({
           </div>
         </div>
 
-        {/* Visit Progress Tracker */}
+        {/* Visit Progress Strip + Dial Steps */}
         <div className="space-y-4 p-5">
           <div>
             <div className="flex items-baseline justify-between">
@@ -446,15 +455,23 @@ export function OffersTab({
               </span>
             </div>
 
+            {/* Smooth Eased Progress Strip */}
+            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#fed7aa]/60">
+              <div
+                className="char-progress-fill h-full rounded-full bg-gradient-to-r from-[#b93815] to-[#0f766e]"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+
             <div className="mt-3 grid grid-cols-5 gap-2">
               {Array.from({ length: visitsRequired }).map((_, idx) => {
                 const filled = idx < member.current_visits;
                 return (
                   <div
                     key={idx}
-                    className={`flex h-11 items-center justify-center rounded-xl border text-xs font-bold transition ${
+                    className={`char-dial-step flex h-11 items-center justify-center rounded-xl border text-xs font-bold ${
                       filled
-                        ? "border-[#b93815] bg-[#b93815] text-white"
+                        ? "border-[#b93815] bg-[#b93815] text-white shadow-xs"
                         : "border-[#fed7aa] bg-white text-[#4b5563]"
                     }`}
                   >
@@ -509,13 +526,13 @@ export function OffersTab({
             <button
               type="button"
               onClick={handleSwitchNumber}
-              className="font-semibold text-[#b93815] underline underline-offset-2"
+              className="char-line-handoff font-semibold text-[#b93815]"
             >
               Switch number
             </button>
           </div>
         </div>
-      </div>
+      </TiltCard>
 
       {/* Active Vouchers */}
       <section className="space-y-3">
@@ -538,9 +555,10 @@ export function OffersTab({
         ) : (
           <div className="space-y-2.5">
             {activeVouchers.map((v) => (
-              <div
+              <TiltCard
                 key={v.id}
-                className="rounded-2xl border border-[#99f6e4] bg-[#f0fdfa] p-4"
+                maxTilt={4}
+                className="rounded-2xl border border-[#99f6e4] bg-[#f0fdfa] p-4 shadow-xs"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -562,33 +580,55 @@ export function OffersTab({
                   </strong>{" "}
                   · Present your Member QR to the cashier at checkout.
                 </p>
-              </div>
+              </TiltCard>
             ))}
           </div>
         )}
 
+        {/* Animated Plus-to-Minus Past Vouchers Drawer */}
         {pastVouchers.length > 0 && (
-          <details className="rounded-2xl border border-gray-200 bg-white p-3.5 text-xs text-[#4b5563]">
-            <summary className="cursor-pointer font-semibold text-[#1f2937]">
-              Past vouchers ({pastVouchers.length})
-            </summary>
-            <div className="mt-2.5 space-y-2">
-              {pastVouchers.map((v) => (
-                <div
-                  key={v.id}
-                  className="flex items-center justify-between border-t border-gray-100 pt-2"
-                >
-                  <div>
-                    <p className="font-medium text-[#1f2937]">{v.reward_label}</p>
-                    <p className="font-mono text-[11px]">{v.voucher_code}</p>
-                  </div>
-                  <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase text-gray-600">
-                    {v.status}
-                  </span>
+          <div className="rounded-2xl border border-gray-200 bg-white p-3.5 text-xs text-[#4b5563]">
+            <button
+              type="button"
+              onClick={() => setPastVouchersOpen((v) => !v)}
+              aria-expanded={pastVouchersOpen}
+              className="flex w-full items-center justify-between font-semibold text-[#1f2937]"
+            >
+              <span>Past vouchers ({pastVouchers.length})</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#fff7ed] text-[#b93815]">
+                <PlusMinusIcon open={pastVouchersOpen} className="h-3.5 w-3.5" />
+              </span>
+            </button>
+            <div
+              className="grid transition-[grid-template-rows,opacity] duration-300"
+              style={{
+                transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+                gridTemplateRows: pastVouchersOpen ? "1fr" : "0fr",
+                opacity: pastVouchersOpen ? 1 : 0,
+              }}
+            >
+              <div className="overflow-hidden">
+                <div className="mt-2.5 space-y-2">
+                  {pastVouchers.map((v) => (
+                    <div
+                      key={v.id}
+                      className="char-row-inset flex items-center justify-between rounded-xl border-t border-gray-100 px-2 py-2"
+                    >
+                      <div>
+                        <p className="font-medium text-[#1f2937]">
+                          {v.reward_label}
+                        </p>
+                        <p className="font-mono text-[11px]">{v.voucher_code}</p>
+                      </div>
+                      <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase text-gray-600">
+                        {v.status}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-          </details>
+          </div>
         )}
       </section>
 

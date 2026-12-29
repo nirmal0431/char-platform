@@ -15,6 +15,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { CharLogo } from "@/components/CharLogo";
+import { ShorteningBurgerButton } from "@/components/ui/MicroInteractions";
 import type { AuthSession } from "@/lib/types";
 import { AnalyticsDashboard } from "./AnalyticsDashboard";
 import { AudienceManager } from "./AudienceManager";
@@ -51,6 +52,7 @@ export function AdminApp() {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [section, setSection] = useState<AdminSection>("analytics");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   // Admin Login Form
   const [email, setEmail] = useState("owner@charchennai.in");
@@ -201,17 +203,28 @@ export function AdminApp() {
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-1 rounded-xl border border-[#fed7aa] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#1f2937] lg:hidden"
-          >
-            <LogOut className="h-3.5 w-3.5 text-[#b93815]" />
-            Sign Out
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1 rounded-xl border border-[#fed7aa] bg-white px-2.5 py-2 text-xs font-semibold text-[#1f2937]"
+            >
+              <LogOut className="h-3.5 w-3.5 text-[#b93815]" />
+              Sign Out
+            </button>
+            <ShorteningBurgerButton
+              open={mobileNavOpen}
+              onClick={() => setMobileNavOpen((v) => !v)}
+              label="Toggle owner navigation"
+            />
+          </div>
         </div>
 
-        <nav className="mt-5 flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
+        <nav
+          className={`mt-5 flex-col gap-1.5 ${
+            mobileNavOpen ? "flex" : "hidden lg:flex"
+          }`}
+        >
           {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
             const active = section === id;
             return (
@@ -219,11 +232,14 @@ export function AdminApp() {
                 key={id}
                 id={`admin-nav-${id}`}
                 type="button"
-                onClick={() => setSection(id)}
-                className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition ${
+                onClick={() => {
+                  setSection(id);
+                  setMobileNavOpen(false);
+                }}
+                className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition-all duration-200 ${
                   active
-                    ? "bg-[#b93815] text-white"
-                    : "text-[#1f2937] hover:bg-white"
+                    ? "bg-[#b93815] text-white shadow-xs"
+                    : "char-row-inset text-[#1f2937] hover:bg-white"
                 }`}
               >
                 <Icon className="h-4 w-4" />

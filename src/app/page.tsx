@@ -55,12 +55,12 @@ export default function HomePage() {
           </div>
         </div>
 
-        <section className="mt-10 grid gap-5 sm:grid-cols-3">
+        <section className="mt-10 flex flex-col gap-5 sm:flex-row">
           <Link
             href="/menu?table=BC-01"
-            className="group rounded-2xl border border-[#fed7aa] bg-white p-6 transition hover:bg-[#fff7ed]"
+            className="char-ticket-card group flex-1 sm:hover:flex-[1.35] rounded-2xl border border-[#fed7aa] bg-white p-6 hover:border-[#b93815]/50 hover:bg-[#fff7ed] hover:shadow-md"
           >
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff7ed] text-[#b93815] border border-[#fed7aa]">
+            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff7ed] text-[#b93815] border border-[#fed7aa] transition-transform duration-300 group-hover:scale-105">
               <Waves className="h-5 w-5" />
             </div>
             <h2 className="font-display mt-4 text-xl font-semibold text-[#1f2937]">
@@ -85,9 +85,9 @@ export default function HomePage() {
 
           <Link
             href="/staff"
-            className="group rounded-2xl border border-[#99f6e4] bg-white p-6 transition hover:bg-[#f0fdfa]"
+            className="char-ticket-card group flex-1 sm:hover:flex-[1.35] rounded-2xl border border-[#99f6e4] bg-white p-6 hover:border-[#0f766e]/50 hover:bg-[#f0fdfa] hover:shadow-md"
           >
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e] border border-[#99f6e4]">
+            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e] border border-[#99f6e4] transition-transform duration-300 group-hover:scale-105">
               <QrCode className="h-5 w-5" />
             </div>
             <h2 className="font-display mt-4 text-xl font-semibold text-[#1f2937]">
@@ -97,16 +97,16 @@ export default function HomePage() {
               PIN-locked cashier web app with camera Member QR scanner, manual
               10-digit phone lookup, transactional +1 Visit, and Voucher Redeem.
             </p>
-            <p className="mt-4 text-xs font-semibold text-[#0f766e]">
+            <span className="char-line-handoff mt-4 text-xs font-semibold text-[#0f766e]">
               Installable via Add to Home Screen →
-            </p>
+            </span>
           </Link>
 
           <Link
             href="/admin"
-            className="group rounded-2xl border border-[#fed7aa] bg-white p-6 transition hover:bg-[#fff7ed]"
+            className="char-ticket-card group flex-1 sm:hover:flex-[1.35] rounded-2xl border border-[#fed7aa] bg-white p-6 hover:border-[#b93815]/50 hover:bg-[#fff7ed] hover:shadow-md"
           >
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff7ed] text-[#b93815] border border-[#fed7aa]">
+            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff7ed] text-[#b93815] border border-[#fed7aa] transition-transform duration-300 group-hover:scale-105">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <h2 className="font-display mt-4 text-xl font-semibold text-[#1f2937]">
@@ -117,9 +117,9 @@ export default function HomePage() {
               rules, AI Google Review replies, Private Feedback, and IST
               Analytics.
             </p>
-            <p className="mt-4 text-xs font-semibold text-[#b93815]">
+            <span className="char-line-handoff mt-4 text-xs font-semibold text-[#b93815]">
               Role-gated Owner Console →
-            </p>
+            </span>
           </Link>
         </section>
       </div>

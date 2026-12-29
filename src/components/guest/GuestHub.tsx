@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Gift, MapPin, MessageSquareHeart, UtensilsCrossed } from "lucide-react";
 import { CharLogo } from "@/components/CharLogo";
+import { ScrollProgressStrip } from "@/components/ui/MicroInteractions";
 import { trackGuestEvent } from "@/lib/analytics-client";
 import type { MenuCategoryDTO, MenuItemDTO, QrCodeDTO } from "@/lib/types";
 import { MenuTab } from "./MenuTab";
@@ -112,6 +113,7 @@ export function GuestHub({
             )}
           </div>
         </div>
+        <ScrollProgressStrip />
       </header>
 
       {/* Main Content Container */}
@@ -140,12 +142,26 @@ export function GuestHub({
         )}
       </main>
 
-      {/* Fixed 3-Tab Bottom Bar: Menu | Offers | Review */}
+      {/* Fixed 3-Tab Bottom Bar with Sliding Line & Pill Hand-Off */}
       <nav
         aria-label="CHAR guest navigation"
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#fed7aa] bg-white/95 backdrop-blur-md"
       >
-        <div className="mx-auto grid max-w-lg grid-cols-3">
+        <div className="relative mx-auto grid max-w-lg grid-cols-3">
+          {/* Sliding top line hand-off indicator */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 h-[2.5px] w-1/3 px-6 transition-transform duration-300"
+            style={{
+              transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+              transform: `translateX(${
+                activeTab === "menu" ? 0 : activeTab === "offers" ? 100 : 200
+              }%)`,
+            }}
+          >
+            <div className="h-full w-full rounded-full bg-[#b93815]" />
+          </div>
+
           {(
             [
               { id: "menu", label: "Menu", icon: UtensilsCrossed },
@@ -160,15 +176,17 @@ export function GuestHub({
                 id={`guest-tab-${id}`}
                 type="button"
                 onClick={() => handleTabChange(id)}
-                className={`flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold transition ${
+                className={`flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold transition-colors duration-200 ${
                   active
                     ? "text-[#b93815]"
                     : "text-[#4b5563] hover:text-[#1f2937]"
                 }`}
               >
                 <span
-                  className={`flex h-7 w-12 items-center justify-center rounded-full transition ${
-                    active ? "bg-[#fff7ed] border border-[#fed7aa]" : ""
+                  className={`flex h-7 w-12 items-center justify-center rounded-full transition-all duration-300 ${
+                    active
+                      ? "bg-[#fff7ed] border border-[#fed7aa] scale-105"
+                      : "scale-100"
                   }`}
                 >
                   <Icon className="h-4 w-4" />

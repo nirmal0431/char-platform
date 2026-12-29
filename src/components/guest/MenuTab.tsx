@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Flame, Search, Sparkles, X } from "lucide-react";
+import { DragCarousel } from "@/components/ui/MicroInteractions";
 import { formatInr } from "@/lib/time";
 import type { DietaryTag, MenuCategoryDTO, MenuItemDTO } from "@/lib/types";
 
@@ -219,11 +220,11 @@ export function MenuTab({ categories, items }: MenuTabProps) {
             </span>
           </div>
 
-          <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
+          <DragCarousel className="-mx-4 gap-3 px-4 pb-2">
             {specials.slice(0, 5).map((item) => (
               <div
                 key={`special-${item.id}`}
-                className="w-60 shrink-0 overflow-hidden rounded-2xl border border-[#fed7aa] bg-[#fff7ed]"
+                className="char-ticket-card group w-56 hover:w-72 shrink-0 overflow-hidden rounded-2xl border border-[#fed7aa] bg-[#fff7ed] hover:border-[#b93815]/60 hover:shadow-md"
               >
                 {item.image_url && (
                   <div className="relative h-32 w-full overflow-hidden bg-orange-100">
@@ -232,7 +233,8 @@ export function MenuTab({ categories, items }: MenuTabProps) {
                       src={item.image_url}
                       alt={item.name}
                       loading="lazy"
-                      className="h-full w-full object-cover"
+                      draggable={false}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute left-2.5 top-2.5 rounded-full bg-[#b93815]/95 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
                       Sunset Special
@@ -254,7 +256,7 @@ export function MenuTab({ categories, items }: MenuTabProps) {
                 </div>
               </div>
             ))}
-          </div>
+          </DragCarousel>
         </section>
       )}
 
@@ -294,10 +296,10 @@ export function MenuTab({ categories, items }: MenuTabProps) {
                 return (
                   <article
                     key={item.id}
-                    className={`flex gap-3.5 rounded-2xl border p-3 transition ${
+                    className={`flex gap-3.5 rounded-2xl border p-3 ${
                       soldOut
                         ? "border-gray-200 bg-gray-50/80 opacity-75"
-                        : "border-[#fed7aa]/80 bg-white hover:border-[#b93815]/40"
+                        : "char-row-inset border-[#fed7aa]/80 bg-white hover:border-[#b93815]/40 hover:bg-[#fff7ed]/45"
                     }`}
                   >
                     <div className="min-w-0 flex-1 space-y-1.5">

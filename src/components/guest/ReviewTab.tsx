@@ -199,11 +199,11 @@ export function ReviewTab({
                 id={`review-exp-${opt.id.toLowerCase()}`}
                 type="button"
                 onClick={() => handleSelectExperience(opt.id)}
-                className={`rounded-2xl border p-3.5 text-left transition ${
+                className={`char-dial-step rounded-2xl border p-3.5 text-left ${
                   active
                     ? opt.tone === "positive"
-                      ? "border-[#0f766e] bg-[#f0fdfa] ring-1 ring-[#0f766e]"
-                      : "border-[#b93815] bg-white ring-1 ring-[#b93815]"
+                      ? "border-[#0f766e] bg-[#f0fdfa] ring-1 ring-[#0f766e] shadow-xs"
+                      : "border-[#b93815] bg-white ring-1 ring-[#b93815] shadow-xs"
                     : "border-[#fed7aa] bg-white hover:border-[#b93815]/60"
                 }`}
               >
@@ -429,7 +429,7 @@ export function ReviewTab({
               id="review-soft-route-google"
               type="button"
               onClick={() => handleDirectGoogle("soft_route_negative")}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#4b5563] underline underline-offset-2 hover:text-[#1f2937]"
+              className="char-line-handoff gap-1 text-xs font-medium text-[#4b5563] hover:text-[#1f2937]"
             >
               <span>Or leave a public Google review</span>
               <ExternalLink className="h-3 w-3" />

@@ -363,7 +363,7 @@ export function MenuManager() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-3.5"
+              className="char-row-inset flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-3.5 hover:border-[#fed7aa]"
             >
               <div className="flex min-w-0 flex-1 items-center gap-3">
                 {item.image_url && (
