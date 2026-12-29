@@ -8,7 +8,6 @@ import {
   HeartHandshake,
   RefreshCw,
   Send,
-  Sparkles,
   Star,
 } from "lucide-react";
 import { trackGuestEvent } from "@/lib/analytics-client";
@@ -29,7 +28,7 @@ const EXPERIENCE_OPTIONS: Array<{
   sub: string;
   tone: "positive" | "negative";
 }> = [
-  { id: "Great", label: "Great", sub: "Loved it!", tone: "positive" },
+  { id: "Great", label: "Great", sub: "Loved it", tone: "positive" },
   { id: "Good", label: "Good", sub: "Really nice", tone: "positive" },
   { id: "Okay", label: "Okay", sub: "Could be better", tone: "negative" },
   { id: "Issue", label: "Issue", sub: "Need help now", tone: "negative" },
@@ -162,7 +161,7 @@ export function ReviewTab({
       });
       const data = (await res.json()) as { error?: string };
       if (!res.ok) {
-        setFeedbackError(data.error || "Please add a quick note.");
+        setFeedbackError(data.error || "Please add a short note.");
         return;
       }
       setFeedbackDone(true);
@@ -179,18 +178,18 @@ export function ReviewTab({
   }
 
   return (
-    <div className="space-y-5 pb-4">
-      <div className="rounded-3xl border border-[#fed7aa] bg-[#fff7ed] p-5">
-        <h2 className="font-display text-xl font-semibold text-[#1f2937]">
+    <div className="space-y-5 pb-8">
+      <div className="rounded-2xl border border-[#1f2937]/10 bg-[#fff7ed] p-5">
+        <h2 className="font-display text-xl font-medium text-[#1f2937]">
           How was your time at CHAR?
         </h2>
         <p className="mt-1 text-xs leading-relaxed text-[#4b5563]">
           Your honest thoughts help our Chennai beachfront kitchen and crew make
-          every sunset evening better.
+          every evening better.
         </p>
 
         {/* 4-Option Experience Selector */}
-        <div className="mt-4 grid grid-cols-2 gap-2.5">
+        <div className="mt-4 grid grid-cols-2 gap-3">
           {EXPERIENCE_OPTIONS.map((opt) => {
             const active = selected === opt.id;
             return (
@@ -199,22 +198,28 @@ export function ReviewTab({
                 id={`review-exp-${opt.id.toLowerCase()}`}
                 type="button"
                 onClick={() => handleSelectExperience(opt.id)}
-                className={`char-dial-step rounded-2xl border p-3.5 text-left ${
+                className={`char-dial-step rounded-xl border p-3.5 text-left ${
                   active
                     ? opt.tone === "positive"
-                      ? "border-[#0f766e] bg-[#f0fdfa] ring-1 ring-[#0f766e] shadow-xs"
-                      : "border-[#b93815] bg-white ring-1 ring-[#b93815] shadow-xs"
-                    : "border-[#fed7aa] bg-white hover:border-[#b93815]/60"
+                      ? "border-[#0f766e] bg-[#f0fdfa] ring-1 ring-[#0f766e]"
+                      : "border-[#b93815] bg-white ring-1 ring-[#b93815]"
+                    : "border-[#1f2937]/10 bg-white hover:border-[#b93815]/40"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-[#1f2937]">
+                  <span className="text-sm font-semibold text-[#1f2937]">
                     {opt.label}
                   </span>
                   {opt.tone === "positive" ? (
-                    <Star className="h-4 w-4 text-[#b93815]" />
+                    <Star
+                      className="h-4 w-4 text-[#b93815]"
+                      strokeWidth={1.5}
+                    />
                   ) : (
-                    <HeartHandshake className="h-4 w-4 text-[#0f766e]" />
+                    <HeartHandshake
+                      className="h-4 w-4 text-[#0f766e]"
+                      strokeWidth={1.5}
+                    />
                   )}
                 </div>
                 <p className="mt-0.5 text-xs text-[#4b5563]">{opt.sub}</p>
@@ -224,27 +229,27 @@ export function ReviewTab({
         </div>
       </div>
 
-      {/* Positive Path: AI Review Helper + Google Review */}
+      {/* Positive Path: Optional Review Helper + Google Review */}
       {(selected === "Great" || selected === "Good") && (
-        <div className="space-y-4 rounded-3xl border border-[#99f6e4] bg-[#f0fdfa] p-5">
+        <div className="space-y-4 rounded-2xl border border-[#99f6e4] bg-[#f0fdfa] p-5">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h3 className="font-display flex items-center gap-1.5 text-lg font-semibold text-[#1f2937]">
-                <Sparkles className="h-4 w-4 text-[#0f766e]" />
-                <span>Optional Review Helper</span>
+              <h3 className="font-display text-lg font-medium text-[#1f2937]">
+                Optional review draft
               </h3>
               <p className="mt-0.5 text-xs text-[#4b5563]">
-                Pick what stood out and tweak the wording however you like.
+                Pick what stood out and edit the wording however you like.
               </p>
             </div>
             <button
               type="button"
               onClick={() => void requestAiDraft(chosenChips, selected)}
               disabled={draftLoading}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#99f6e4] bg-white px-3 py-1 text-xs font-semibold text-[#0f766e] hover:bg-[#ccfbf1]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#99f6e4] bg-white px-2.5 py-1.5 text-xs font-medium text-[#0f766e] transition-colors hover:bg-[#ccfbf1]"
             >
               <RefreshCw
-                className={`h-3 w-3 ${draftLoading ? "animate-spin" : ""}`}
+                className={`h-3.5 w-3.5 ${draftLoading ? "animate-spin" : ""}`}
+                strokeWidth={1.5}
               />
               New phrasing
             </button>
@@ -258,7 +263,7 @@ export function ReviewTab({
                   key={chip}
                   type="button"
                   onClick={() => toggleChip(chip)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                     on
                       ? "bg-[#0f766e] text-white"
                       : "border border-[#99f6e4] bg-white text-[#1f2937] hover:bg-[#ccfbf1]"
@@ -273,9 +278,9 @@ export function ReviewTab({
           <textarea
             id="review-draft-textarea"
             rows={4}
-            value={draftLoading ? "Drafting a fresh coastal note..." : draft}
+            value={draftLoading ? "Drafting a fresh note..." : draft}
             onChange={(e) => setDraft(e.target.value)}
-            className="w-full rounded-2xl border border-[#99f6e4] bg-white p-3.5 text-sm leading-relaxed text-[#1f2937] focus:border-[#0f766e] focus:outline-none"
+            className="w-full rounded-xl border border-[#99f6e4] bg-white p-3.5 text-sm leading-relaxed text-[#1f2937] focus:border-[#0f766e] focus:outline-none"
           />
 
           <div className="space-y-2.5">
@@ -284,17 +289,17 @@ export function ReviewTab({
               type="button"
               onClick={handleCopyAndPost}
               disabled={draftLoading}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#b93815] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9a2d10]"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#b93815] px-4 text-sm font-medium text-white transition-colors hover:bg-[#9a2d10]"
             >
               {copied ? (
                 <>
-                  <Check className="h-4 w-4" />
-                  <span>Copied! Opening Google Reviews...</span>
+                  <Check className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Copied — opening Google Reviews</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-4 w-4" />
-                  <span>Copy &amp; Post on Google</span>
+                  <Copy className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Copy &amp; post on Google</span>
                 </>
               )}
             </button>
@@ -302,10 +307,10 @@ export function ReviewTab({
             <button
               type="button"
               onClick={() => handleDirectGoogle("direct_positive")}
-              className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-[#99f6e4] bg-white px-4 py-2.5 text-xs font-semibold text-[#0f766e] transition hover:bg-[#ccfbf1]"
+              className="flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[#99f6e4] bg-white px-4 text-xs font-medium text-[#0f766e] transition-colors hover:bg-[#ccfbf1]"
             >
               <span>Go straight to Google</span>
-              <ExternalLink className="h-3.5 w-3.5" />
+              <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
             </button>
           </div>
         </div>
@@ -313,14 +318,14 @@ export function ReviewTab({
 
       {/* Negative / Neutral Path: Private Feedback Form + Policy-Safe Soft Route */}
       {(selected === "Okay" || selected === "Issue") && (
-        <div className="space-y-4 rounded-3xl border border-[#fed7aa] bg-white p-5 shadow-xs">
+        <div className="space-y-4 rounded-2xl border border-[#1f2937]/10 bg-white p-5 shadow-[0_1px_2px_rgba(31,41,55,0.04)]">
           {feedbackDone ? (
             <div className="space-y-3 py-4 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f0fdfa] text-[#0f766e] border border-[#99f6e4]">
-                <Check className="h-6 w-6" />
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]">
+                <Check className="h-5 w-5" strokeWidth={1.5} />
               </div>
-              <h3 className="font-display text-lg font-semibold text-[#1f2937]">
-                Manager Alerted Immediately
+              <h3 className="font-display text-lg font-medium text-[#1f2937]">
+                Manager alerted
               </h3>
               <p className="text-xs leading-relaxed text-[#4b5563]">
                 Thank you for telling us directly. Our on-duty shift manager has
@@ -330,10 +335,10 @@ export function ReviewTab({
           ) : (
             <form onSubmit={handleSubmitFeedback} className="space-y-3.5">
               <div>
-                <h3 className="font-display text-lg font-semibold text-[#1f2937]">
-                  Tell Our On-Duty Manager Directly
+                <h3 className="font-display text-lg font-medium text-[#1f2937]">
+                  Tell our on-duty manager directly
                 </h3>
-                <p className="mt-0.5 text-xs text-[#4b5563]">
+                <p className="mt-0.5 text-xs leading-relaxed text-[#4b5563]">
                   We alert our floor manager immediately so we can make this
                   right before you leave.
                 </p>
@@ -354,10 +359,10 @@ export function ReviewTab({
                     key={cat}
                     type="button"
                     onClick={() => setCategory(cat)}
-                    className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                       category === cat
                         ? "bg-[#b93815] text-white"
-                        : "border border-gray-200 bg-gray-50 text-[#4b5563]"
+                        : "border border-[#1f2937]/10 bg-[#f8f6f2] text-[#4b5563] hover:text-[#1f2937]"
                     }`}
                   >
                     {cat}
@@ -371,8 +376,8 @@ export function ReviewTab({
                   type="text"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  placeholder="Your name (optional)"
-                  className="rounded-xl border border-gray-300 px-3 py-2 text-sm text-[#1f2937] focus:border-[#b93815] focus:outline-none"
+                  placeholder="Name (optional)"
+                  className="rounded-xl border border-[#1f2937]/15 px-3 py-2.5 text-sm text-[#1f2937] focus:border-[#b93815] focus:outline-none"
                 />
                 <input
                   id="feedback-phone"
@@ -381,7 +386,7 @@ export function ReviewTab({
                   value={guestPhone}
                   onChange={(e) => setGuestPhone(e.target.value)}
                   placeholder="Mobile (optional)"
-                  className="rounded-xl border border-gray-300 px-3 py-2 text-sm text-[#1f2937] focus:border-[#b93815] focus:outline-none"
+                  className="rounded-xl border border-[#1f2937]/15 px-3 py-2.5 text-sm tabular-nums text-[#1f2937] focus:border-[#b93815] focus:outline-none"
                 />
               </div>
 
@@ -391,8 +396,8 @@ export function ReviewTab({
                 rows={4}
                 value={comments}
                 onChange={(e) => setComments(e.target.value)}
-                placeholder="Tell us what happened (dish, table, or wait time)..."
-                className="w-full rounded-2xl border border-gray-300 p-3 text-sm text-[#1f2937] focus:border-[#b93815] focus:outline-none"
+                placeholder="What happened (dish, table, or wait time)?"
+                className="w-full rounded-xl border border-[#1f2937]/15 p-3 text-sm text-[#1f2937] focus:border-[#b93815] focus:outline-none"
               />
 
               {/* Unchecked-by-default Meta WhatsApp opt-in checkbox */}
@@ -413,18 +418,18 @@ export function ReviewTab({
                 id="feedback-submit-btn"
                 type="submit"
                 disabled={submitting}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#b93815] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9a2d10] disabled:opacity-60"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#b93815] px-4 text-sm font-medium text-white transition-colors hover:bg-[#9a2d10] disabled:opacity-60"
               >
-                <Send className="h-4 w-4" />
+                <Send className="h-4 w-4" strokeWidth={1.5} />
                 <span>
-                  {submitting ? "Alerting manager..." : "Send to Manager"}
+                  {submitting ? "Alerting manager..." : "Send to manager"}
                 </span>
               </button>
             </form>
           )}
 
           {/* Soft-routed secondary Google Review link for Google Maps UGC policy compliance */}
-          <div className="border-t border-gray-100 pt-3 text-center">
+          <div className="border-t border-[#1f2937]/[0.08] pt-3 text-center">
             <button
               id="review-soft-route-google"
               type="button"
@@ -432,7 +437,7 @@ export function ReviewTab({
               className="char-line-handoff gap-1 text-xs font-medium text-[#4b5563] hover:text-[#1f2937]"
             >
               <span>Or leave a public Google review</span>
-              <ExternalLink className="h-3 w-3" />
+              <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
             </button>
           </div>
         </div>

@@ -1,128 +1,204 @@
 import Link from "next/link";
-import { ArrowRight, Flame, QrCode, ShieldCheck, Smartphone, Waves } from "lucide-react";
+import { ArrowRight, QrCode, ShieldCheck, Smartphone, Waves } from "lucide-react";
 import { CharLogo } from "@/components/CharLogo";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#ffffff] text-[#1f2937]">
-      <div className="mx-auto max-w-5xl px-6 py-14 sm:py-20">
-        <div className="rounded-3xl border border-[#fed7aa] bg-[#fff7ed] p-8 sm:p-12 shadow-sm">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#b93815]">
-            <Flame className="h-4 w-4" />
-            <span>Chennai Beachfront Restaurant &amp; Food Truck</span>
-          </div>
+    <div className="min-h-screen bg-[#ffffff] text-[#1f2937]">
+      {/* Quiet Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#1f2937]/[0.08] bg-[#ffffff]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <Link href="/" className="flex items-center gap-3">
+            <CharLogo size="sm" />
+            <span className="font-display text-lg font-semibold tracking-tight text-[#1f2937]">
+              CHAR
+            </span>
+          </Link>
 
-          <div className="mt-4 flex items-center gap-4">
-            <CharLogo size="lg" />
-            <div>
-              <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-[#1f2937] leading-none">
-                CHAR
-              </h1>
-              <p className="mt-1.5 text-base sm:text-xl font-medium text-[#b93815]">
-                Good Food · Sea Views · Sunset Hues
-              </p>
-            </div>
-          </div>
-          <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#4b5563]">
-            One permanent table QR connects guests at our Beach Cushions, Dining
-            Tables, and Truck Counter to CHAR&apos;s live coastal grill menu, visit
-            offers pass, and instant dining feedback—paired with our dedicated
-            cashier counter PWA and owner operations hub.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
+          <nav className="flex items-center gap-6 text-sm">
             <Link
               href="/menu?table=BC-01"
-              className="inline-flex items-center gap-2 rounded-full bg-[#b93815] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#9a2d10]"
+              className="char-line-handoff hidden text-[#4b5563] transition-colors hover:text-[#1f2937] sm:inline-flex"
             >
-              <span>Open Guest Menu Hub (BC-01)</span>
-              <ArrowRight className="h-4 w-4" />
+              Live menu
             </Link>
             <Link
               href="/staff"
-              className="inline-flex items-center gap-2 rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-6 py-3 text-sm font-semibold text-[#0f766e] transition hover:bg-[#ccfbf1]"
+              className="char-line-handoff text-[#4b5563] transition-colors hover:text-[#1f2937]"
             >
-              <Smartphone className="h-4 w-4" />
-              <span>Staff Counter App</span>
+              Staff counter
             </Link>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-2 rounded-full border border-[#fed7aa] bg-white px-6 py-3 text-sm font-semibold text-[#1f2937] transition hover:bg-[#fff7ed]"
+              className="rounded-lg border border-[#1f2937]/12 bg-[#fff7ed] px-3.5 py-2 text-sm font-medium text-[#1f2937] transition-colors hover:border-[#b93815]/40 hover:bg-[#ffedd5]"
             >
-              <ShieldCheck className="h-4 w-4 text-[#b93815]" />
-              <span>Owner Dashboard</span>
+              Owner console
             </Link>
+          </nav>
+        </div>
+      </header>
+
+      {/* Editorial Full-Bleed Beachfront Scene Hero */}
+      <section className="relative overflow-hidden border-b border-[#1f2937]/[0.08] bg-[#fff7ed]">
+        <div className="absolute inset-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/char-hero.webp"
+            alt="CHAR Chennai beachfront dining cushions, timber tables, warm lanterns, and food truck at sunset"
+            className="h-full w-full object-cover object-[72%_center] sm:object-center"
+          />
+          {/* Calm sand-toned scrim on the left half so headline sits over quiet space */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#fff7ed]/95 via-[#fff7ed]/80 to-[#fff7ed]/15 sm:via-[#fff7ed]/68 sm:to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#ffffff] to-transparent"
+          />
+        </div>
+
+        <div className="relative mx-auto flex min-h-[540px] max-w-6xl flex-col justify-center px-6 py-20 sm:min-h-[600px] sm:py-24">
+          <div className="max-w-lg">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#b93815]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#b93815]" />
+              <span>Chennai beachfront grill &amp; food truck</span>
+            </div>
+
+            <h1 className="font-display mt-4 text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-[#1f2937] sm:text-6xl">
+              Good food, sea views, sunset hues
+            </h1>
+
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[#4b5563]">
+              One permanent table QR connects Beach Cushions, Dining Tables, and
+              the Truck Counter to CHAR&apos;s live charcoal grill menu, visit
+              offers pass, and post-meal feedback.
+            </p>
+
+            {/* One primary action + one quiet secondary action */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/menu?table=BC-01"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#b93815] px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#9a2d10]"
+              >
+                <span>Open live menu</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+              <Link
+                href="/staff"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#1f2937]/15 bg-white/90 px-5 text-sm font-medium text-[#1f2937] backdrop-blur-xs transition-colors hover:bg-white"
+              >
+                <Smartphone className="h-4 w-4 text-[#0f766e]" strokeWidth={1.5} />
+                <span>Staff counter</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Asymmetric Role Directory — Quiet Chrome & Hairline Craft */}
+      <main className="mx-auto max-w-6xl px-6 py-14 sm:py-16">
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="font-display text-2xl font-medium tracking-[-0.015em] text-[#1f2937] sm:text-3xl">
+              Three workspaces, one live menu
+            </h2>
+            <p className="mt-1.5 text-sm text-[#4b5563]">
+              Built for Chennai sunset rush with edge-cached menus and
+              transactional counter check-ins
+            </p>
+          </div>
+          <div className="flex items-center gap-2 text-xs text-[#4b5563]">
+            <span>Preview a table:</span>
+            {(["BC-01", "DT-04", "TC-01"] as const).map((code) => (
+              <Link
+                key={code}
+                href={`/menu?table=${code}`}
+                className="rounded-md border border-[#1f2937]/10 bg-[#fff7ed] px-2 py-1 font-mono text-[11px] font-medium text-[#b93815] transition-colors hover:border-[#b93815]/40"
+              >
+                {code}
+              </Link>
+            ))}
           </div>
         </div>
 
-        <section className="mt-10 flex flex-col gap-5 sm:flex-row">
+        <section className="mt-8 flex flex-col gap-5 lg:flex-row">
           <Link
             href="/menu?table=BC-01"
-            className="char-ticket-card group flex-1 sm:hover:flex-[1.35] rounded-2xl border border-[#fed7aa] bg-white p-6 hover:border-[#b93815]/50 hover:bg-[#fff7ed] hover:shadow-md"
+            className="char-ticket-card group flex flex-1 flex-col justify-between rounded-2xl border border-[#1f2937]/10 bg-[#ffffff] p-6 hover:border-[#b93815]/35 hover:bg-[#fff7ed]/60 lg:hover:flex-[1.25]"
           >
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff7ed] text-[#b93815] border border-[#fed7aa] transition-transform duration-300 group-hover:scale-105">
-              <Waves className="h-5 w-5" />
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1f2937]/10 bg-[#fff7ed] text-[#b93815]">
+                  <Waves className="h-4 w-4" strokeWidth={1.5} />
+                </span>
+                <span className="font-mono text-xs text-[#4b5563]">/menu</span>
+              </div>
+              <h3 className="font-display mt-5 text-xl font-medium text-[#1f2937]">
+                Guest mobile hub
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">
+                Loads immediately on scan with zero popups. Filter grills and
+                seafood, check live availability, open a phone-based Offers pass
+                with a dynamic Member QR, and share post-meal feedback.
+              </p>
             </div>
-            <h2 className="font-display mt-4 text-xl font-semibold text-[#1f2937]">
-              Guest Mobile Hub
-            </h2>
-            <p className="mt-2 text-sm text-[#4b5563] leading-relaxed">
-              Instant live menu with dietary tags &amp; Sold Out badges, mobile
-              Offers pass with dynamic Member QR, and coastal review flow.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-1.5 text-xs font-medium text-[#b93815]">
-              <span className="rounded-full bg-[#fff7ed] px-2.5 py-1 border border-[#fed7aa]">
-                BC-01
-              </span>
-              <span className="rounded-full bg-[#fff7ed] px-2.5 py-1 border border-[#fed7aa]">
-                DT-04
-              </span>
-              <span className="rounded-full bg-[#fff7ed] px-2.5 py-1 border border-[#fed7aa]">
-                TC-01
-              </span>
-            </div>
+            <span className="char-line-handoff mt-6 text-xs font-medium text-[#b93815]">
+              Preview Beach Cushion 1 →
+            </span>
           </Link>
 
           <Link
             href="/staff"
-            className="char-ticket-card group flex-1 sm:hover:flex-[1.35] rounded-2xl border border-[#99f6e4] bg-white p-6 hover:border-[#0f766e]/50 hover:bg-[#f0fdfa] hover:shadow-md"
+            className="char-ticket-card group flex flex-1 flex-col justify-between rounded-2xl border border-[#1f2937]/10 bg-[#ffffff] p-6 hover:border-[#0f766e]/35 hover:bg-[#f0fdfa]/70 lg:hover:flex-[1.25]"
           >
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0fdfa] text-[#0f766e] border border-[#99f6e4] transition-transform duration-300 group-hover:scale-105">
-              <QrCode className="h-5 w-5" />
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1f2937]/10 bg-[#f0fdfa] text-[#0f766e]">
+                  <QrCode className="h-4 w-4" strokeWidth={1.5} />
+                </span>
+                <span className="font-mono text-xs text-[#4b5563]">/staff</span>
+              </div>
+              <h3 className="font-display mt-5 text-xl font-medium text-[#1f2937]">
+                Staff counter PWA
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">
+                Installable PIN-locked counter app with camera QR scanning and
+                10-digit phone lookup. Strictly scoped to crediting visits with
+                cooldown checks and single-use voucher redemption.
+              </p>
             </div>
-            <h2 className="font-display mt-4 text-xl font-semibold text-[#1f2937]">
-              Staff Counter PWA
-            </h2>
-            <p className="mt-2 text-sm text-[#4b5563] leading-relaxed">
-              PIN-locked cashier web app with camera Member QR scanner, manual
-              10-digit phone lookup, transactional +1 Visit, and Voucher Redeem.
-            </p>
-            <span className="char-line-handoff mt-4 text-xs font-semibold text-[#0f766e]">
-              Installable via Add to Home Screen →
+            <span className="char-line-handoff mt-6 text-xs font-medium text-[#0f766e]">
+              Open counter scanner →
             </span>
           </Link>
 
           <Link
             href="/admin"
-            className="char-ticket-card group flex-1 sm:hover:flex-[1.35] rounded-2xl border border-[#fed7aa] bg-white p-6 hover:border-[#b93815]/50 hover:bg-[#fff7ed] hover:shadow-md"
+            className="char-ticket-card group flex flex-1 flex-col justify-between rounded-2xl border border-[#1f2937]/10 bg-[#ffffff] p-6 hover:border-[#b93815]/35 hover:bg-[#fff7ed]/60 lg:hover:flex-[1.25]"
           >
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff7ed] text-[#b93815] border border-[#fed7aa] transition-transform duration-300 group-hover:scale-105">
-              <ShieldCheck className="h-5 w-5" />
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1f2937]/10 bg-[#fff7ed] text-[#b93815]">
+                  <ShieldCheck className="h-4 w-4" strokeWidth={1.5} />
+                </span>
+                <span className="font-mono text-xs text-[#4b5563]">/admin</span>
+              </div>
+              <h3 className="font-display mt-5 text-xl font-medium text-[#1f2937]">
+                Owner dashboard
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">
+                Live menu CMS with WebP uploads and Cloudflare cache purge,
+                print-ready QR stickers, loyalty rules, coastal AI Google review
+                replies, private feedback, and IST analytics.
+              </p>
             </div>
-            <h2 className="font-display mt-4 text-xl font-semibold text-[#1f2937]">
-              Owner Dashboard
-            </h2>
-            <p className="mt-2 text-sm text-[#4b5563] leading-relaxed">
-              Menu CMS with Cloudflare Cache Purge, printable QR stickers, Offers
-              rules, AI Google Review replies, Private Feedback, and IST
-              Analytics.
-            </p>
-            <span className="char-line-handoff mt-4 text-xs font-semibold text-[#b93815]">
-              Role-gated Owner Console →
+            <span className="char-line-handoff mt-6 text-xs font-medium text-[#b93815]">
+              Open owner console →
             </span>
           </Link>
         </section>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

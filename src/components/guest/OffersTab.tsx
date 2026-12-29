@@ -68,7 +68,6 @@ export function OffersTab({
 
   const renderMemberQr = useCallback(async (memberCode: string) => {
     try {
-      // Encodes ONLY opaque member_code — never raw phone number
       const url = await QRCode.toDataURL(memberCode, {
         width: 440,
         margin: 2,
@@ -166,7 +165,7 @@ export function OffersTab({
       });
       const data = (await res.json()) as { member?: MemberCardDTO; error?: string };
       if (!res.ok || !data.member) {
-        setError(data.error || "Please check your 10-digit mobile number.");
+        setError(data.error || "Enter a valid 10-digit mobile number.");
         return;
       }
 
@@ -213,10 +212,10 @@ export function OffersTab({
 
   if (!loyaltyInfo.program_enabled) {
     return (
-      <div className="rounded-2xl border border-[#fed7aa] bg-[#fff7ed] p-6 text-center">
-        <Gift className="mx-auto h-8 w-8 text-[#b93815]" />
-        <h2 className="font-display mt-3 text-lg font-semibold text-[#1f2937]">
-          Seasonal Offers Paused
+      <div className="rounded-2xl border border-[#1f2937]/10 bg-[#fff7ed] p-6 text-center">
+        <Gift className="mx-auto h-7 w-7 text-[#b93815]" strokeWidth={1.5} />
+        <h2 className="font-display mt-3 text-lg font-medium text-[#1f2937]">
+          Seasonal offers paused
         </h2>
         <p className="mt-1.5 text-sm text-[#4b5563]">
           Check back soon for CHAR&apos;s next beachfront visit reward.
@@ -227,21 +226,25 @@ export function OffersTab({
 
   if (!member) {
     return (
-      <div className="space-y-5 pb-4">
-        <div className="rounded-3xl border border-[#fed7aa] bg-[#fff7ed] p-5">
+      <div className="space-y-5 pb-8">
+        <div className="rounded-2xl border border-[#1f2937]/10 bg-[#fff7ed] p-5">
           <div className="flex items-start gap-3.5">
             <CharLogo size="md" />
             <div>
-              <h2 className="font-display text-xl font-semibold text-[#1f2937]">
-                CHAR Beachfront Offers
+              <h2 className="font-display text-xl font-medium text-[#1f2937]">
+                CHAR beachfront offers
               </h2>
-              <p className="mt-1 text-sm text-[#4b5563]">
+              <p className="mt-1 text-sm leading-relaxed text-[#4b5563]">
                 Complete{" "}
-                <strong className="text-[#b93815]">
+                <strong className="font-semibold tabular-nums text-[#b93815]">
                   {loyaltyInfo.visits_required} visits
                 </strong>{" "}
-                (min bill {formatInr(loyaltyInfo.min_bill_amount)}) to unlock a{" "}
-                <strong className="text-[#1f2937]">
+                (min bill{" "}
+                <span className="tabular-nums">
+                  {formatInr(loyaltyInfo.min_bill_amount)}
+                </span>
+                ) to earn a{" "}
+                <strong className="font-semibold text-[#1f2937]">
                   {loyaltyInfo.reward_label}
                 </strong>{" "}
                 voucher.
@@ -252,15 +255,15 @@ export function OffersTab({
 
         <form
           onSubmit={handleIdentify}
-          className="space-y-4 rounded-3xl border border-gray-200 bg-white p-5 shadow-xs"
+          className="space-y-4 rounded-2xl border border-[#1f2937]/10 bg-white p-5 shadow-[0_1px_2px_rgba(31,41,55,0.04)]"
         >
           <div>
             <h3 className="text-base font-semibold text-[#1f2937]">
-              Open Your Instant Member Pass
+              Open your member pass
             </h3>
-            <p className="mt-0.5 text-xs text-[#4b5563]">
-              No app download or OTP needed. Enter your mobile number to view
-              your visits and Member QR.
+            <p className="mt-1 text-xs leading-relaxed text-[#4b5563]">
+              No app download or OTP. Enter your mobile number to view your
+              visits and Member QR.
             </p>
           </div>
 
@@ -276,12 +279,12 @@ export function OffersTab({
           <div className="space-y-1.5">
             <label
               htmlFor="offers-phone"
-              className="block text-xs font-semibold text-[#1f2937]"
+              className="block text-xs font-medium text-[#1f2937]"
             >
-              10-Digit Mobile Number *
+              Mobile number
             </label>
-            <div className="flex items-center rounded-xl border border-gray-300 bg-white focus-within:border-[#b93815]">
-              <span className="border-r border-gray-200 px-3 py-2.5 text-sm font-semibold text-[#4b5563]">
+            <div className="flex items-center rounded-xl border border-[#1f2937]/15 bg-white transition-colors focus-within:border-[#b93815]">
+              <span className="border-r border-[#1f2937]/10 px-3 py-2.5 font-mono text-xs font-medium text-[#4b5563]">
                 +91
               </span>
               <input
@@ -292,7 +295,7 @@ export function OffersTab({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="98401 19842"
-                className="w-full rounded-r-xl px-3 py-2.5 text-sm text-[#1f2937] focus:outline-none"
+                className="w-full rounded-r-xl px-3 py-2.5 text-sm tabular-nums text-[#1f2937] focus:outline-none"
               />
             </div>
           </div>
@@ -300,17 +303,17 @@ export function OffersTab({
           <div className="space-y-1.5">
             <label
               htmlFor="offers-name"
-              className="block text-xs font-semibold text-[#1f2937]"
+              className="block text-xs font-medium text-[#1f2937]"
             >
-              Your Name <span className="font-normal text-[#4b5563]">(optional)</span>
+              Name <span className="font-normal text-[#4b5563]">(optional)</span>
             </label>
             <input
               id="offers-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Aarav"
-              className="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm text-[#1f2937] focus:border-[#b93815] focus:outline-none"
+              placeholder="Your name"
+              className="w-full rounded-xl border border-[#1f2937]/15 px-3.5 py-2.5 text-sm text-[#1f2937] transition-colors focus:border-[#b93815] focus:outline-none"
             />
           </div>
 
@@ -318,18 +321,17 @@ export function OffersTab({
             <div className="space-y-1.5">
               <label
                 htmlFor="offers-birth-month"
-                className="block text-xs font-semibold text-[#1f2937]"
+                className="block text-xs font-medium text-[#1f2937]"
               >
-                Birth Month{" "}
-                <span className="font-normal text-[#4b5563]">(optional)</span>
+                Birth month
               </label>
               <select
                 id="offers-birth-month"
                 value={birthMonth}
                 onChange={(e) => setBirthMonth(e.target.value)}
-                className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-[#1f2937] focus:border-[#b93815] focus:outline-none"
+                className="w-full rounded-xl border border-[#1f2937]/15 bg-white px-3 py-2.5 text-sm text-[#1f2937] focus:border-[#b93815] focus:outline-none"
               >
-                <option value="">Select month</option>
+                <option value="">Optional</option>
                 {MONTHS.map((m, idx) => (
                   <option key={m} value={idx + 1}>
                     {m}
@@ -340,10 +342,9 @@ export function OffersTab({
             <div className="space-y-1.5">
               <label
                 htmlFor="offers-birth-day"
-                className="block text-xs font-semibold text-[#1f2937]"
+                className="block text-xs font-medium text-[#1f2937]"
               >
-                Birth Day{" "}
-                <span className="font-normal text-[#4b5563]">(optional)</span>
+                Birth day
               </label>
               <input
                 id="offers-birth-day"
@@ -353,19 +354,19 @@ export function OffersTab({
                 value={birthDay}
                 onChange={(e) => setBirthDay(e.target.value)}
                 placeholder="1–31"
-                className="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm text-[#1f2937] focus:border-[#b93815] focus:outline-none"
+                className="w-full rounded-xl border border-[#1f2937]/15 px-3 py-2.5 text-sm tabular-nums text-[#1f2937] focus:border-[#b93815] focus:outline-none"
               />
             </div>
           </div>
 
           {/* Unchecked-by-default WhatsApp opt-in checkbox (Meta compliance) */}
-          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#99f6e4] bg-[#f0fdfa] p-3.5">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#99f6e4] bg-[#f0fdfa] p-3.5">
             <input
               id="offers-whatsapp-optin"
               type="checkbox"
               checked={whatsappOptIn}
               onChange={(e) => setWhatsappOptIn(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-[#0f766e] text-[#0f766e] accent-[#0f766e]"
+              className="mt-0.5 h-4 w-4 rounded accent-[#0f766e]"
             />
             <span className="text-xs leading-relaxed text-[#1f2937]">
               Send me CHAR specials, offers &amp; vouchers on WhatsApp
@@ -376,13 +377,13 @@ export function OffersTab({
             id="offers-submit-btn"
             type="submit"
             disabled={loading}
-            className="w-full rounded-2xl bg-[#b93815] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9a2d10] disabled:opacity-60"
+            className="h-11 w-full rounded-xl bg-[#b93815] px-4 text-sm font-medium text-white transition-colors hover:bg-[#9a2d10] disabled:opacity-60"
           >
-            {loading ? "Opening your Offers pass..." : "View My Offers Pass"}
+            {loading ? "Opening pass..." : "View my Offers pass"}
           </button>
         </form>
 
-        <p className="text-center text-[11px] leading-relaxed text-[#4b5563]">
+        <p className="px-2 text-center text-xs leading-relaxed text-[#4b5563]">
           Offers and vouchers are earned exclusively from verified visits and
           purchases at CHAR.
         </p>
@@ -400,42 +401,43 @@ export function OffersTab({
   const pastVouchers = member.vouchers.filter((v) => v.status !== "active");
 
   return (
-    <div className="space-y-5 pb-4">
+    <div className="space-y-5 pb-8">
       {/* Member Pass + Dynamic Opaque QR with Subtle 3D Cursor Tilt */}
       <TiltCard
         maxTilt={4.5}
-        className="overflow-hidden rounded-3xl border border-[#fed7aa] bg-[#fff7ed] shadow-sm"
+        className="overflow-hidden rounded-2xl border border-[#1f2937]/10 bg-[#fff7ed] shadow-[0_4px_20px_rgba(31,41,55,0.05)]"
       >
         <div className="bg-[#b93815] px-5 py-4 text-white">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#fed7aa]">
-                CHAR Offers Pass
+              <p className="text-xs font-medium text-[#fed7aa]">
+                CHAR Offers pass
               </p>
-              <h2 className="font-display mt-0.5 text-xl font-semibold">
-                {member.name ? `Hi, ${member.name}` : "Welcome back"}
+              <h2 className="font-display mt-0.5 text-xl font-medium">
+                {member.name || "Member pass"}
               </h2>
             </div>
             <button
               type="button"
               onClick={() => void fetchMemberByCode(member.member_code, true)}
               disabled={refreshing}
-              className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/25"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/25"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
+                strokeWidth={1.5}
               />
               Refresh
             </button>
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#fff7ed]">
-            <span>{member.masked_phone}</span>
+          <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-[#fff7ed]/90">
+            <span className="tabular-nums">{member.masked_phone}</span>
             <span>·</span>
-            <span className="font-mono font-semibold">{member.member_code}</span>
+            <span className="font-mono font-medium">{member.member_code}</span>
             {member.whatsapp_opt_in && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#0f766e] px-2 py-0.5 text-[10px] font-semibold text-white">
-                <MessageCircle className="h-3 w-3" />
-                WhatsApp Active
+              <span className="inline-flex items-center gap-1 rounded-md bg-[#0f766e] px-2 py-0.5 text-[11px] font-medium text-white">
+                <MessageCircle className="h-3 w-3" strokeWidth={1.5} />
+                WhatsApp active
               </span>
             )}
           </div>
@@ -444,21 +446,20 @@ export function OffersTab({
         {/* Visit Progress Strip + Dial Steps */}
         <div className="space-y-4 p-5">
           <div>
-            <div className="flex items-baseline justify-between">
-              <p className="text-sm font-bold text-[#1f2937]">
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="text-sm font-semibold tabular-nums text-[#1f2937]">
                 {member.current_visits} of {visitsRequired} visits completed
               </p>
-              <span className="text-xs font-semibold text-[#b93815]">
+              <span className="text-xs font-medium text-[#b93815]">
                 {remaining === 0
-                  ? "Reward unlocked!"
-                  : `${remaining} more ${remaining === 1 ? "visit" : "visits"} to go`}
+                  ? "Reward ready"
+                  : `${remaining} more ${remaining === 1 ? "visit" : "visits"}`}
               </span>
             </div>
 
-            {/* Smooth Eased Progress Strip */}
-            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#fed7aa]/60">
+            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#fed7aa]/70">
               <div
-                className="char-progress-fill h-full rounded-full bg-gradient-to-r from-[#b93815] to-[#0f766e]"
+                className="char-progress-fill h-full rounded-full bg-[#b93815]"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -469,14 +470,14 @@ export function OffersTab({
                 return (
                   <div
                     key={idx}
-                    className={`char-dial-step flex h-11 items-center justify-center rounded-xl border text-xs font-bold ${
+                    className={`char-dial-step flex h-11 items-center justify-center rounded-xl border text-xs font-semibold tabular-nums ${
                       filled
-                        ? "border-[#b93815] bg-[#b93815] text-white shadow-xs"
-                        : "border-[#fed7aa] bg-white text-[#4b5563]"
+                        ? "border-[#b93815] bg-[#b93815] text-white"
+                        : "border-[#1f2937]/10 bg-white text-[#4b5563]"
                     }`}
                   >
                     {filled ? (
-                      <CheckCircle2 className="h-5 w-5" />
+                      <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
                     ) : (
                       <span>{idx + 1}</span>
                     )}
@@ -485,18 +486,21 @@ export function OffersTab({
               })}
             </div>
 
-            <p className="mt-2.5 text-xs text-[#4b5563]">
-              Next reward:{" "}
-              <strong className="text-[#1f2937]">
+            <p className="mt-3 text-xs text-[#4b5563]">
+              Reward:{" "}
+              <strong className="font-medium text-[#1f2937]">
                 {member.settings.reward_label}
               </strong>{" "}
-              (min bill {formatInr(member.settings.min_bill_amount)} · 1 visit
-              per {member.settings.cooldown_hours}h)
+              · min bill{" "}
+              <span className="tabular-nums">
+                {formatInr(member.settings.min_bill_amount)}
+              </span>{" "}
+              · 1 visit per {member.settings.cooldown_hours}h
             </p>
           </div>
 
           {/* Client-Side Dynamic Opaque Member QR */}
-          <div className="flex flex-col items-center rounded-2xl border border-[#fed7aa] bg-white p-4 text-center">
+          <div className="flex flex-col items-center rounded-xl border border-[#1f2937]/[0.08] bg-white p-4 text-center">
             {qrDataUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -505,28 +509,28 @@ export function OffersTab({
                 className="h-44 w-44 rounded-lg"
               />
             ) : (
-              <div className="flex h-44 w-44 items-center justify-center rounded-lg bg-gray-100 text-xs text-gray-500">
-                Generating Member QR...
+              <div className="flex h-44 w-44 items-center justify-center rounded-lg bg-gray-100 text-xs text-[#4b5563]">
+                Generating Member QR
               </div>
             )}
-            <p className="mt-2 font-mono text-sm font-bold tracking-wider text-[#1f2937]">
+            <p className="mt-2 font-mono text-sm font-semibold tracking-wider text-[#1f2937]">
               {member.member_code}
             </p>
-            <p className="mt-0.5 text-xs text-[#4b5563]">
-              Show this Member QR at the CHAR counter when paying your bill to
-              add a visit or redeem a voucher.
+            <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#4b5563]">
+              Show this Member QR at the CHAR counter when paying to add a visit
+              or redeem a voucher.
             </p>
           </div>
 
           <div className="flex items-center justify-between pt-1 text-xs">
-            <span className="inline-flex items-center gap-1 text-[#4b5563]">
-              <UserCheck className="h-3.5 w-3.5 text-[#0f766e]" />
+            <span className="inline-flex items-center gap-1.5 tabular-nums text-[#4b5563]">
+              <UserCheck className="h-3.5 w-3.5 text-[#0f766e]" strokeWidth={1.5} />
               {member.total_visits} lifetime visits
             </span>
             <button
               type="button"
               onClick={handleSwitchNumber}
-              className="char-line-handoff font-semibold text-[#b93815]"
+              className="char-line-handoff font-medium text-[#b93815]"
             >
               Switch number
             </button>
@@ -537,17 +541,20 @@ export function OffersTab({
       {/* Active Vouchers */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-display flex items-center gap-2 text-lg font-semibold text-[#1f2937]">
-            <Ticket className="h-4 w-4 text-[#0f766e]" />
-            <span>Your Vouchers ({activeVouchers.length})</span>
+          <h3 className="font-display flex items-center gap-2 text-lg font-medium text-[#1f2937]">
+            <Ticket className="h-4 w-4 text-[#0f766e]" strokeWidth={1.5} />
+            <span>Your vouchers</span>
           </h3>
+          <span className="font-mono text-xs tabular-nums text-[#4b5563]">
+            {activeVouchers.length} active
+          </span>
         </div>
 
         {activeVouchers.length === 0 ? (
-          <div className="rounded-2xl border border-[#99f6e4] bg-[#f0fdfa] p-4 text-xs text-[#4b5563]">
+          <div className="rounded-2xl border border-[#99f6e4] bg-[#f0fdfa] p-4 text-xs leading-relaxed text-[#4b5563]">
             No active vouchers yet. Show your Member QR at checkout on your next{" "}
-            {remaining} {remaining === 1 ? "visit" : "visits"} to unlock{" "}
-            <strong className="text-[#0f766e]">
+            {remaining} {remaining === 1 ? "visit" : "visits"} to earn{" "}
+            <strong className="font-semibold text-[#0f766e]">
               {member.settings.reward_label}
             </strong>
             .
@@ -558,24 +565,24 @@ export function OffersTab({
               <TiltCard
                 key={v.id}
                 maxTilt={4}
-                className="rounded-2xl border border-[#99f6e4] bg-[#f0fdfa] p-4 shadow-xs"
+                className="rounded-2xl border border-[#99f6e4] bg-[#f0fdfa] p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="inline-block rounded-full bg-[#0f766e] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                      Ready to Redeem
+                    <span className="inline-block rounded-md bg-[#0f766e] px-2 py-0.5 text-[11px] font-medium text-white">
+                      Ready to redeem
                     </span>
-                    <h4 className="mt-1.5 text-base font-bold text-[#1f2937]">
+                    <h4 className="mt-1.5 text-base font-semibold text-[#1f2937]">
                       {v.reward_label}
                     </h4>
                   </div>
-                  <span className="rounded-lg border border-[#99f6e4] bg-white px-2.5 py-1 font-mono text-xs font-bold text-[#0f766e]">
+                  <span className="rounded-lg border border-[#99f6e4] bg-white px-2.5 py-1 font-mono text-xs font-semibold text-[#0f766e]">
                     {v.voucher_code}
                   </span>
                 </div>
                 <p className="mt-2 text-xs text-[#4b5563]">
                   Valid until{" "}
-                  <strong className="text-[#1f2937]">
+                  <strong className="font-medium text-[#1f2937]">
                     {formatIstDate(v.expires_at)}
                   </strong>{" "}
                   · Present your Member QR to the cashier at checkout.
@@ -587,15 +594,15 @@ export function OffersTab({
 
         {/* Animated Plus-to-Minus Past Vouchers Drawer */}
         {pastVouchers.length > 0 && (
-          <div className="rounded-2xl border border-gray-200 bg-white p-3.5 text-xs text-[#4b5563]">
+          <div className="rounded-2xl border border-[#1f2937]/10 bg-white p-4 text-xs text-[#4b5563]">
             <button
               type="button"
               onClick={() => setPastVouchersOpen((v) => !v)}
               aria-expanded={pastVouchersOpen}
-              className="flex w-full items-center justify-between font-semibold text-[#1f2937]"
+              className="flex w-full items-center justify-between font-medium text-[#1f2937]"
             >
               <span>Past vouchers ({pastVouchers.length})</span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#fff7ed] text-[#b93815]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#fff7ed] text-[#b93815]">
                 <PlusMinusIcon open={pastVouchersOpen} className="h-3.5 w-3.5" />
               </span>
             </button>
@@ -608,19 +615,21 @@ export function OffersTab({
               }}
             >
               <div className="overflow-hidden">
-                <div className="mt-2.5 space-y-2">
+                <div className="mt-3 space-y-2 border-t border-[#1f2937]/[0.08] pt-3">
                   {pastVouchers.map((v) => (
                     <div
                       key={v.id}
-                      className="char-row-inset flex items-center justify-between rounded-xl border-t border-gray-100 px-2 py-2"
+                      className="char-row-inset flex items-center justify-between rounded-xl px-2 py-2"
                     >
                       <div>
                         <p className="font-medium text-[#1f2937]">
                           {v.reward_label}
                         </p>
-                        <p className="font-mono text-[11px]">{v.voucher_code}</p>
+                        <p className="font-mono text-[11px] text-[#4b5563]">
+                          {v.voucher_code}
+                        </p>
                       </div>
-                      <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase text-gray-600">
+                      <span className="rounded-md bg-gray-100 px-2 py-0.5 text-[11px] font-medium capitalize text-[#4b5563]">
                         {v.status}
                       </span>
                     </div>
@@ -632,8 +641,8 @@ export function OffersTab({
         )}
       </section>
 
-      <p className="text-center text-[11px] text-[#4b5563]">
-        Vouchers are unlocked exclusively from verified visits and bills at CHAR.
+      <p className="px-2 text-center text-xs text-[#4b5563]">
+        Vouchers are earned exclusively from verified visits and bills at CHAR.
       </p>
     </div>
   );

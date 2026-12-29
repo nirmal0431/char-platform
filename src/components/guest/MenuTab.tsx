@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Flame, Search, Sparkles, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { DragCarousel } from "@/components/ui/MicroInteractions";
 import { formatInr } from "@/lib/time";
 import type { DietaryTag, MenuCategoryDTO, MenuItemDTO } from "@/lib/types";
@@ -20,31 +20,31 @@ function DietaryBadge({ tag }: { tag: DietaryTag | null }) {
     veg: {
       label: "Veg",
       dot: "bg-emerald-600",
-      box: "border-emerald-600",
+      box: "border-emerald-600/80",
       text: "text-emerald-800",
     },
     vegan: {
       label: "Vegan",
       dot: "bg-[#0f766e]",
-      box: "border-[#0f766e]",
+      box: "border-[#0f766e]/80",
       text: "text-[#0f766e]",
     },
     egg: {
       label: "Egg",
       dot: "bg-amber-600",
-      box: "border-amber-600",
+      box: "border-amber-600/80",
       text: "text-amber-800",
     },
     non_veg: {
       label: "Non-Veg",
       dot: "bg-[#b93815]",
-      box: "border-[#b93815]",
+      box: "border-[#b93815]/80",
       text: "text-[#b93815]",
     },
   };
   const c = config[tag];
   return (
-    <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${c.text}`}>
+    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${c.text}`}>
       <span
         className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-[3px] border ${c.box}`}
       >
@@ -87,7 +87,8 @@ export function MenuTab({ categories, items }: MenuTabProps) {
         return false;
       }
       if (q) {
-        const hay = `${item.name} ${item.description || ""} ${item.category_name || ""}`.toLowerCase();
+        const hay =
+          `${item.name} ${item.description || ""} ${item.category_name || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -96,7 +97,16 @@ export function MenuTab({ categories, items }: MenuTabProps) {
 
   const grouped = useMemo(() => {
     if (selectedCategory !== "all" || search.trim()) {
-      return [{ title: selectedCategory === "specials" ? "Sunset Specials" : "Menu", items: filteredItems }];
+      return [
+        {
+          title:
+            selectedCategory === "specials"
+              ? "Sunset specials"
+              : categories.find((c) => c.id === selectedCategory)?.name ||
+                "Results",
+          items: filteredItems,
+        },
+      ];
     }
     const map = new Map<string, MenuItemDTO[]>();
     for (const cat of categories) {
@@ -114,18 +124,21 @@ export function MenuTab({ categories, items }: MenuTabProps) {
   }, [categories, filteredItems, selectedCategory, search]);
 
   return (
-    <div className="space-y-5 pb-4">
-      {/* Search & Diet Toggles */}
+    <div className="space-y-6 pb-6">
+      {/* Search, Category Filter & Unified Dietary Segmented Control */}
       <div className="space-y-3">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4b5563]" />
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4b5563]"
+            strokeWidth={1.5}
+          />
           <input
             id="menu-search-input"
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search grills, prawns, mocktails..."
-            className="w-full rounded-2xl border border-[#fed7aa] bg-[#fff7ed]/60 py-2.5 pl-10 pr-9 text-sm text-[#1f2937] placeholder:text-[#4b5563]/75 focus:border-[#b93815] focus:bg-white focus:outline-none"
+            placeholder="Search menu"
+            className="h-10 w-full rounded-xl border border-[#1f2937]/12 bg-[#fff7ed]/60 pl-10 pr-9 text-sm text-[#1f2937] placeholder:text-[#4b5563]/75 transition-colors focus:border-[#b93815] focus:bg-white focus:outline-none"
           />
           {search && (
             <button
@@ -134,36 +147,35 @@ export function MenuTab({ categories, items }: MenuTabProps) {
               aria-label="Clear search"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4b5563] hover:text-[#1f2937]"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
           )}
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+        {/* Category Filter Chips */}
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-0.5">
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               selectedCategory === "all"
                 ? "bg-[#b93815] text-white"
-                : "border border-[#fed7aa] bg-[#fff7ed] text-[#1f2937] hover:bg-[#ffedd5]"
+                : "border border-[#1f2937]/10 bg-white text-[#4b5563] hover:bg-[#fff7ed] hover:text-[#1f2937]"
             }`}
           >
-            All Menu
+            All menu
           </button>
           {specials.length > 0 && (
             <button
               type="button"
               onClick={() => setSelectedCategory("specials")}
-              className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                 selectedCategory === "specials"
                   ? "bg-[#b93815] text-white"
-                  : "border border-[#fed7aa] bg-[#fff7ed] text-[#b93815] hover:bg-[#ffedd5]"
+                  : "border border-[#1f2937]/10 bg-[#fff7ed] text-[#b93815] hover:bg-[#ffedd5]"
               }`}
             >
-              <Flame className="h-3.5 w-3.5" />
-              Sunset Specials
+              Sunset specials
             </button>
           )}
           {categories.map((cat) => (
@@ -171,10 +183,10 @@ export function MenuTab({ categories, items }: MenuTabProps) {
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                 selectedCategory === cat.id
                   ? "bg-[#b93815] text-white"
-                  : "border border-gray-200 bg-white text-[#4b5563] hover:border-[#fed7aa] hover:bg-[#fff7ed]"
+                  : "border border-[#1f2937]/10 bg-white text-[#4b5563] hover:bg-[#fff7ed] hover:text-[#1f2937]"
               }`}
             >
               {cat.name}
@@ -182,23 +194,23 @@ export function MenuTab({ categories, items }: MenuTabProps) {
           ))}
         </div>
 
-        {/* Compact Veg / Non-Veg quick filter */}
-        <div className="flex items-center gap-2">
+        {/* Unified Dietary Segmented Control */}
+        <div className="grid grid-cols-3 rounded-xl border border-[#1f2937]/[0.08] bg-[#f8f6f2] p-1">
           {(
             [
-              { id: "all", label: "All Plates" },
-              { id: "veg", label: "Veg & Vegan" },
-              { id: "non_veg", label: "Seafood & Grills" },
+              { id: "all", label: "All plates" },
+              { id: "veg", label: "Veg & vegan" },
+              { id: "non_veg", label: "Grills & sea" },
             ] as const
           ).map((opt) => (
             <button
               key={opt.id}
               type="button"
               onClick={() => setDietFilter(opt.id)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              className={`rounded-lg py-1.5 text-xs font-medium transition-colors ${
                 dietFilter === opt.id
-                  ? "bg-[#f0fdfa] text-[#0f766e] border border-[#99f6e4]"
-                  : "text-[#4b5563] border border-transparent hover:bg-gray-100"
+                  ? "bg-white text-[#0f766e] shadow-[0_1px_2px_rgba(31,41,55,0.06)]"
+                  : "text-[#4b5563] hover:text-[#1f2937]"
               }`}
             >
               {opt.label}
@@ -207,50 +219,42 @@ export function MenuTab({ categories, items }: MenuTabProps) {
         </div>
       </div>
 
-      {/* Featured Sunset Specials Banner (when viewing All with no search) */}
+      {/* Featured Sunset Specials — Unclipped Titles + Crisp Editorial Cards */}
       {selectedCategory === "all" && !search.trim() && specials.length > 0 && (
-        <section className="space-y-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display flex items-center gap-1.5 text-lg font-semibold text-[#1f2937]">
-              <Sparkles className="h-4 w-4 text-[#b93815]" />
-              <span>Sunset Specials</span>
+        <section className="space-y-3">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-display text-lg font-medium text-[#1f2937]">
+              Sunset specials
             </h2>
-            <span className="text-xs font-medium text-[#b93815]">
-              Fresh off the coals
-            </span>
+            <span className="text-xs text-[#4b5563]">Fresh off the coals</span>
           </div>
 
           <DragCarousel className="-mx-4 gap-3 px-4 pb-2">
             {specials.slice(0, 5).map((item) => (
               <div
                 key={`special-${item.id}`}
-                className="char-ticket-card group w-56 hover:w-72 shrink-0 overflow-hidden rounded-2xl border border-[#fed7aa] bg-[#fff7ed] hover:border-[#b93815]/60 hover:shadow-md"
+                className="char-ticket-card group w-[272px] shrink-0 overflow-hidden rounded-2xl border border-[#1f2937]/10 bg-[#fff7ed] sm:hover:w-[300px]"
               >
                 {item.image_url && (
-                  <div className="relative h-32 w-full overflow-hidden bg-orange-100">
+                  <div className="relative h-36 w-full overflow-hidden bg-[#fed7aa]/30">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.image_url}
                       alt={item.name}
                       loading="lazy"
                       draggable={false}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute left-2.5 top-2.5 rounded-full bg-[#b93815]/95 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
-                      Sunset Special
-                    </span>
-                  </div>
-                )}
-                <div className="p-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-semibold leading-snug text-[#1f2937] line-clamp-1">
-                      {item.name}
-                    </h3>
-                    <span className="shrink-0 text-sm font-bold text-[#b93815]">
+                    <span className="absolute right-2.5 bottom-2.5 rounded-lg bg-[#1f2937]/85 px-2.5 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-xs">
                       {formatInr(item.price_inr)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#4b5563] line-clamp-2">
+                )}
+                <div className="space-y-1.5 p-3.5">
+                  <h3 className="text-sm font-semibold leading-snug text-[#1f2937]">
+                    {item.name}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[#4b5563] line-clamp-2">
                     {item.description}
                   </p>
                 </div>
@@ -260,11 +264,11 @@ export function MenuTab({ categories, items }: MenuTabProps) {
         </section>
       )}
 
-      {/* Full Categorized Menu List */}
+      {/* Categorized Live Menu */}
       {grouped.length === 0 ? (
-        <div className="rounded-2xl border border-[#fed7aa] bg-[#fff7ed] p-8 text-center">
+        <div className="rounded-2xl border border-[#1f2937]/10 bg-[#fff7ed] p-8 text-center">
           <p className="text-sm font-medium text-[#1f2937]">
-            No dishes match your filter.
+            No dishes match that filter
           </p>
           <button
             type="button"
@@ -273,7 +277,7 @@ export function MenuTab({ categories, items }: MenuTabProps) {
               setDietFilter("all");
               setSearch("");
             }}
-            className="mt-3 rounded-full bg-[#b93815] px-4 py-1.5 text-xs font-semibold text-white"
+            className="mt-3 rounded-lg bg-[#b93815] px-4 py-2 text-xs font-medium text-white"
           >
             Show full menu
           </button>
@@ -281,12 +285,12 @@ export function MenuTab({ categories, items }: MenuTabProps) {
       ) : (
         grouped.map((section) => (
           <section key={section.title} className="space-y-3">
-            <div className="flex items-baseline justify-between border-b border-[#fed7aa]/70 pb-1.5">
-              <h2 className="font-display text-lg font-semibold text-[#1f2937]">
+            <div className="flex items-baseline justify-between border-b border-[#1f2937]/[0.08] pb-2">
+              <h2 className="font-display text-lg font-medium text-[#1f2937]">
                 {section.title}
               </h2>
-              <span className="text-xs text-[#4b5563]">
-                {section.items.length} items
+              <span className="font-mono text-xs tabular-nums text-[#4b5563]">
+                {section.items.length}
               </span>
             </div>
 
@@ -296,43 +300,47 @@ export function MenuTab({ categories, items }: MenuTabProps) {
                 return (
                   <article
                     key={item.id}
-                    className={`flex gap-3.5 rounded-2xl border p-3 ${
+                    className={`flex gap-4 rounded-2xl border p-3 ${
                       soldOut
-                        ? "border-gray-200 bg-gray-50/80 opacity-75"
-                        : "char-row-inset border-[#fed7aa]/80 bg-white hover:border-[#b93815]/40 hover:bg-[#fff7ed]/45"
+                        ? "border-[#1f2937]/[0.06] bg-gray-50/75 opacity-70"
+                        : "char-row-inset border-[#1f2937]/[0.09] bg-white hover:border-[#b93815]/30 hover:bg-[#fff7ed]/40"
                     }`}
                   >
-                    <div className="min-w-0 flex-1 space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <DietaryBadge tag={item.dietary_tag} />
-                        {item.is_special && !soldOut && (
-                          <span className="rounded-full bg-[#fff7ed] px-2 py-0.5 text-[10px] font-semibold text-[#b93815] border border-[#fed7aa]">
-                            Sunset Special
-                          </span>
-                        )}
-                        {soldOut && (
-                          <span className="rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gray-700">
-                            Sold Out
-                          </span>
+                    <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <DietaryBadge tag={item.dietary_tag} />
+                          {item.is_special && !soldOut && (
+                            <span className="rounded-md bg-[#fff7ed] px-2 py-0.5 text-[11px] font-medium text-[#b93815]">
+                              Sunset special
+                            </span>
+                          )}
+                          {soldOut && (
+                            <span className="rounded-md bg-gray-200/90 px-2 py-0.5 text-[11px] font-medium text-gray-700">
+                              Sold out
+                            </span>
+                          )}
+                        </div>
+
+                        <h3
+                          className={`text-[15px] font-semibold leading-snug ${
+                            soldOut
+                              ? "text-gray-500 line-through"
+                              : "text-[#1f2937]"
+                          }`}
+                        >
+                          {item.name}
+                        </h3>
+
+                        {item.description && (
+                          <p className="text-xs leading-relaxed text-[#4b5563] line-clamp-2">
+                            {item.description}
+                          </p>
                         )}
                       </div>
 
-                      <h3
-                        className={`text-sm font-semibold leading-snug ${
-                          soldOut ? "text-gray-500 line-through" : "text-[#1f2937]"
-                        }`}
-                      >
-                        {item.name}
-                      </h3>
-
-                      {item.description && (
-                        <p className="text-xs leading-relaxed text-[#4b5563] line-clamp-2">
-                          {item.description}
-                        </p>
-                      )}
-
                       <p
-                        className={`pt-0.5 text-sm font-bold ${
+                        className={`text-sm font-semibold tabular-nums ${
                           soldOut ? "text-gray-400" : "text-[#1f2937]"
                         }`}
                       >
@@ -341,7 +349,7 @@ export function MenuTab({ categories, items }: MenuTabProps) {
                     </div>
 
                     {item.image_url && (
-                      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#fff7ed] border border-[#fed7aa]/60">
+                      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[#1f2937]/[0.08] bg-[#fff7ed]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={item.image_url}
@@ -353,8 +361,8 @@ export function MenuTab({ categories, items }: MenuTabProps) {
                         />
                         {soldOut && (
                           <div className="absolute inset-0 flex items-center justify-center bg-black/45">
-                            <span className="rounded bg-white/90 px-1.5 py-0.5 text-[10px] font-bold uppercase text-gray-900">
-                              Sold Out
+                            <span className="rounded-md bg-white/95 px-2 py-0.5 text-[11px] font-medium text-gray-900">
+                              Sold out
                             </span>
                           </div>
                         )}
