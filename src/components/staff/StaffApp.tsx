@@ -12,6 +12,7 @@ import {
   Sparkles,
   Ticket,
 } from "lucide-react";
+import { CharLogo } from "@/components/CharLogo";
 import { formatInr, formatIstDate, formatIstDateTime } from "@/lib/time";
 import type { AuthSession, MemberCardDTO } from "@/lib/types";
 import { QrScannerModal } from "./QrScannerModal";
@@ -212,15 +213,14 @@ export function StaffApp() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#fff7ed] px-4 py-10">
         <div className="w-full max-w-sm rounded-3xl border border-[#fed7aa] bg-white p-7 shadow-sm">
-          <div className="text-center">
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#b93815] text-white">
-              <KeyRound className="h-6 w-6" />
-            </span>
+          <div className="flex flex-col items-center text-center">
+            <CharLogo size="lg" />
             <h1 className="font-display mt-3 text-2xl font-bold text-[#1f2937]">
               CHAR Staff Counter
             </h1>
-            <p className="mt-1 text-xs text-[#4b5563]">
-              Cashier login · Visits &amp; Voucher Redemption only
+            <p className="mt-1 flex items-center gap-1 text-xs text-[#4b5563]">
+              <KeyRound className="h-3.5 w-3.5 text-[#b93815]" />
+              <span>Cashier login · Visits &amp; Voucher Redemption only</span>
             </p>
           </div>
 
@@ -282,13 +282,16 @@ export function StaffApp() {
     <div className="min-h-screen bg-[#fff7ed]/60 pb-12">
       <header className="sticky top-0 z-30 border-b border-[#fed7aa] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-lg items-center justify-between px-4 py-3">
-          <div>
-            <h1 className="font-display text-xl font-bold text-[#b93815]">
-              CHAR Staff
-            </h1>
-            <p className="text-[11px] font-medium text-[#4b5563]">
-              {session.name} · Counter Permissions Only
-            </p>
+          <div className="flex items-center gap-2.5">
+            <CharLogo size="sm" />
+            <div>
+              <h1 className="font-display text-xl font-bold leading-none text-[#b93815]">
+                CHAR Staff
+              </h1>
+              <p className="mt-0.5 text-[11px] font-medium text-[#4b5563]">
+                {session.name} · Counter Permissions Only
+              </p>
+            </div>
           </div>
           <button
             type="button"

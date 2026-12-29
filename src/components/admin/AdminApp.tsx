@@ -14,6 +14,7 @@ import {
   Star,
   UtensilsCrossed,
 } from "lucide-react";
+import { CharLogo } from "@/components/CharLogo";
 import type { AuthSession } from "@/lib/types";
 import { AnalyticsDashboard } from "./AnalyticsDashboard";
 import { AudienceManager } from "./AudienceManager";
@@ -109,15 +110,14 @@ export function AdminApp() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#fff7ed] px-4 py-12">
         <div className="w-full max-w-md rounded-3xl border border-[#fed7aa] bg-white p-8 shadow-sm">
-          <div className="text-center">
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#b93815] text-white">
-              <ShieldCheck className="h-6 w-6" />
-            </span>
+          <div className="flex flex-col items-center text-center">
+            <CharLogo size="lg" />
             <h1 className="font-display mt-3 text-2xl font-bold text-[#1f2937]">
               CHAR Owner Dashboard
             </h1>
-            <p className="mt-1 text-xs text-[#4b5563]">
-              Admin authentication required (role = admin)
+            <p className="mt-1 flex items-center gap-1 text-xs text-[#4b5563]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#b93815]" />
+              <span>Admin authentication required (role = admin)</span>
             </p>
           </div>
 
@@ -190,13 +190,16 @@ export function AdminApp() {
       {/* Coastal Owner Sidebar */}
       <aside className="border-b border-[#fed7aa] bg-[#fff7ed] p-5 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between lg:block">
-          <div>
-            <h1 className="font-display text-2xl font-bold text-[#b93815]">
-              CHAR
-            </h1>
-            <p className="text-[11px] font-medium text-[#4b5563]">
-              Owner Console · Chennai Beachfront
-            </p>
+          <div className="flex items-center gap-3">
+            <CharLogo size="sm" />
+            <div>
+              <h1 className="font-display text-2xl font-bold leading-none text-[#b93815]">
+                CHAR
+              </h1>
+              <p className="mt-0.5 text-[11px] font-medium text-[#4b5563]">
+                Owner Console · Chennai Beachfront
+              </p>
+            </div>
           </div>
           <button
             type="button"

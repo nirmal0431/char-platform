@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Gift, MapPin, MessageSquareHeart, UtensilsCrossed } from "lucide-react";
+import { CharLogo } from "@/components/CharLogo";
 import { trackGuestEvent } from "@/lib/analytics-client";
 import type { MenuCategoryDTO, MenuItemDTO, QrCodeDTO } from "@/lib/types";
 import { MenuTab } from "./MenuTab";
@@ -75,18 +76,21 @@ export function GuestHub({
       {/* Compact Coastal Sticky Header — Zero Blocking Popups */}
       <header className="sticky top-0 z-30 border-b border-[#fed7aa] bg-[#fff7ed]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-lg items-center justify-between px-4 py-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="font-display text-2xl font-bold tracking-tight text-[#b93815]">
-                CHAR
-              </h1>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2 py-0.5 text-[10px] font-semibold text-[#0f766e]">
-                Live Menu
-              </span>
+          <div className="flex items-center gap-2.5">
+            <CharLogo size="sm" />
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="font-display text-2xl font-bold leading-none tracking-tight text-[#b93815]">
+                  CHAR
+                </h1>
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2 py-0.5 text-[10px] font-semibold text-[#0f766e]">
+                  Live Menu
+                </span>
+              </div>
+              <p className="mt-0.5 text-[11px] font-medium text-[#4b5563]">
+                Good Food · Sea Views · Sunset Hues
+              </p>
             </div>
-            <p className="text-[11px] font-medium text-[#4b5563]">
-              Good Food · Sea Views · Sunset Hues
-            </p>
           </div>
 
           <div className="text-right">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Flame, QrCode, ShieldCheck, Smartphone, Waves } from "lucide-react";
+import { CharLogo } from "@/components/CharLogo";
 
 export default function HomePage() {
   return (
@@ -11,12 +12,17 @@ export default function HomePage() {
             <span>Chennai Beachfront Restaurant &amp; Food Truck</span>
           </div>
 
-          <h1 className="font-display mt-4 text-4xl sm:text-6xl font-semibold tracking-tight text-[#1f2937]">
-            CHAR
-          </h1>
-          <p className="mt-2 text-lg sm:text-xl font-medium text-[#b93815]">
-            Good Food · Sea Views · Sunset Hues
-          </p>
+          <div className="mt-4 flex items-center gap-4">
+            <CharLogo size="lg" />
+            <div>
+              <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-[#1f2937] leading-none">
+                CHAR
+              </h1>
+              <p className="mt-1.5 text-base sm:text-xl font-medium text-[#b93815]">
+                Good Food · Sea Views · Sunset Hues
+              </p>
+            </div>
+          </div>
           <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#4b5563]">
             One permanent table QR connects guests at our Beach Cushions, Dining
             Tables, and Truck Counter to CHAR&apos;s live coastal grill menu, visit

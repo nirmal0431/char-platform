@@ -10,6 +10,7 @@ import {
   Ticket,
   UserCheck,
 } from "lucide-react";
+import { CharLogo } from "@/components/CharLogo";
 import { trackGuestEvent } from "@/lib/analytics-client";
 import { formatInr, formatIstDate } from "@/lib/time";
 import type { MemberCardDTO } from "@/lib/types";
@@ -226,10 +227,8 @@ export function OffersTab({
     return (
       <div className="space-y-5 pb-4">
         <div className="rounded-3xl border border-[#fed7aa] bg-[#fff7ed] p-5">
-          <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#b93815] text-white">
-              <Gift className="h-5 w-5" />
-            </div>
+          <div className="flex items-start gap-3.5">
+            <CharLogo size="md" />
             <div>
               <h2 className="font-display text-xl font-semibold text-[#1f2937]">
                 CHAR Beachfront Offers

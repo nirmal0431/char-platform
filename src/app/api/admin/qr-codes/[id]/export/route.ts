@@ -1,7 +1,22 @@
+import fs from "node:fs";
+import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import QRCode from "qrcode";
 import { query } from "@/db";
 import { requireRole } from "@/lib/auth";
+
+let cachedLogoDataUri: string | null = null;
+function getLogoDataUri(): string {
+  if (cachedLogoDataUri) return cachedLogoDataUri;
+  try {
+    const iconPath = path.join(process.cwd(), "public", "icons", "icon-192.png");
+    const b64 = fs.readFileSync(iconPath).toString("base64");
+    cachedLogoDataUri = `data:image/png;base64,${b64}`;
+    return cachedLogoDataUri;
+  } catch {
+    return "";
+  }
+}
 
 /**
  * Exports print-ready high-DPI PNG (1200x1200) or clean vector SVG QR stickers
@@ -42,17 +57,21 @@ export async function GET(
       color: { dark: "#1f2937", light: "#fff7ed" },
     });
 
-    // Extract inner paths/viewBox for a branded printable table sticker SVG
     const innerMatch = qrSvg.match(/<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*?)<\/svg>/i);
     const viewBox = innerMatch?.[1] || "0 0 41 41";
     const innerContent = innerMatch?.[2] || "";
+    const logoUri = getLogoDataUri();
 
     const stickerSvg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1120" viewBox="0 0 900 1120">
+  <defs>
+    <clipPath id="char-logo-clip"><rect x="74" y="64" width="88" height="88" rx="18"/></clipPath>
+  </defs>
   <rect width="900" height="1120" rx="48" fill="#fff7ed" stroke="#fed7aa" stroke-width="8"/>
   <rect x="44" y="44" width="812" height="128" rx="24" fill="#b93815"/>
-  <text x="450" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="54" font-weight="700" fill="#ffffff" letter-spacing="8">CHAR</text>
-  <text x="450" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#fed7aa" letter-spacing="2">GOOD FOOD · SEA VIEWS · SUNSET HUES</text>
+  ${logoUri ? `<image href="${logoUri}" x="74" y="64" width="88" height="88" clip-path="url(#char-logo-clip)" preserveAspectRatio="xMidYMid slice"/>` : ""}
+  <text x="470" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="54" font-weight="700" fill="#ffffff" letter-spacing="8">CHAR</text>
+  <text x="470" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#fed7aa" letter-spacing="2">GOOD FOOD · SEA VIEWS · SUNSET HUES</text>
   <rect x="130" y="216" width="640" height="640" rx="28" fill="#ffffff" stroke="#fed7aa" stroke-width="4"/>
   <svg x="160" y="246" width="580" height="580" viewBox="${viewBox}">${innerContent}</svg>
   <text x="450" y="924" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#1f2937">SCAN FOR LIVE MENU &amp; OFFERS</text>
