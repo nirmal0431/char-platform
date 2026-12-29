@@ -100,7 +100,7 @@ export function DishDetailSheet({
       role="dialog"
       aria-modal="true"
       aria-label={item.name}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1f2937]/60 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1f2937]/65 sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
@@ -122,7 +122,6 @@ export function DishDetailSheet({
             </div>
           )}
 
-          {/* Subtle top & bottom contrast gradients */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/50 to-transparent"
@@ -135,7 +134,7 @@ export function DishDetailSheet({
               type="button"
               onClick={onClose}
               aria-label="Back to menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#1f2937] shadow-sm backdrop-blur-xs transition-colors hover:bg-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1f2937] shadow-sm transition-colors hover:bg-[#fff7ed]"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
             </button>
@@ -148,10 +147,10 @@ export function DishDetailSheet({
                 </span>
               )}
               <span
-                className={`rounded-full px-3 py-1 text-xs font-medium shadow-xs backdrop-blur-xs ${
+                className={`rounded-full px-3 py-1 text-xs font-medium shadow-xs ${
                   soldOut
-                    ? "bg-[#1f2937]/90 text-white"
-                    : "bg-[#f0fdfa]/95 text-[#0f766e]"
+                    ? "bg-[#1f2937] text-white"
+                    : "bg-[#f0fdfa] text-[#0f766e]"
                 }`}
               >
                 {soldOut ? "Sold out" : "Available"}

@@ -15,9 +15,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "CHAR — Good Food · Sea Views · Sunset Hues | Chennai Beachfront",
+  title: "CHAR | Good Food · Sea Views · Sunset Hues (Chennai)",
   description:
-    "Live beachfront digital menu, coastal offers, and dining hub for CHAR — grill restaurant & food truck in Chennai.",
+    "Live beachfront digital menu, coastal offers, and dining hub for CHAR, a grill restaurant and food truck in Chennai.",
 };
 
 export const viewport: Viewport = {

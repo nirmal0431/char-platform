@@ -7,7 +7,7 @@ import type { MenuCategoryDTO, MenuItemDTO, QrCodeDTO } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "CHAR Live Menu & Offers — Chennai Beachfront",
+  title: "CHAR Live Menu & Offers | Chennai Beachfront",
   description:
     "Browse CHAR's live charcoal grill & coastal seafood menu, open your Visits & Offers pass, and share feedback right from your table.",
 };

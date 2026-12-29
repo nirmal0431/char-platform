@@ -141,7 +141,7 @@ export function DragCarousel({
       {/* Subtle floating Drag pill cue on desktop pointer hover */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 z-20 hidden sm:flex items-center justify-center rounded-full bg-[#1f2937]/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow-md backdrop-blur-xs transition-opacity duration-200"
+        className="pointer-events-none absolute top-0 left-0 z-20 hidden sm:flex items-center justify-center rounded-full bg-[#1f2937] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow-md transition-opacity duration-200"
         style={{
           opacity: cursor.visible ? 1 : 0,
           transform: `translate3d(${cursor.x + 14}px, ${cursor.y - 14}px, 0) scale(${

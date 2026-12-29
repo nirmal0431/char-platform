@@ -74,9 +74,9 @@ export function GuestHub({
 
   return (
     <div className="min-h-screen bg-[#ffffff] pb-32">
-      {/* Compact Sticky Header for Offers & Review tabs (Menu tab renders its own immersive beachfront hero header) */}
+      {/* Compact Sticky Header for Offers & Review tabs */}
       {activeTab !== "menu" && (
-        <header className="sticky top-0 z-30 border-b border-[#1f2937]/[0.08] bg-[#fff7ed]/95 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-[#1f2937]/[0.08] bg-[#fff7ed]">
           <div className="mx-auto flex max-w-lg items-center justify-between gap-3 px-4 py-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <CharLogo size="sm" />
@@ -85,9 +85,8 @@ export function GuestHub({
                   <h1 className="font-display text-xl font-semibold leading-none tracking-tight text-[#b93815]">
                     CHAR
                   </h1>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0f766e]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0f766e]" />
-                    Live
+                  <span className="text-[11px] font-medium text-[#0f766e]">
+                    Live menu
                   </span>
                 </div>
                 <p className="mt-1 truncate text-xs text-[#4b5563]">
@@ -146,12 +145,12 @@ export function GuestHub({
         )}
       </main>
 
-      {/* 4. Floating Pill 3-Tab Bottom Dock (Native App Feel in CHAR Palette) */}
+      {/* Solid Charcoal Floating Pill 3-Tab Bottom Dock */}
       <nav
         aria-label="CHAR guest navigation"
         className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"
       >
-        <div className="pointer-events-auto mx-auto flex max-w-[336px] items-center justify-between gap-1 rounded-full border border-white/10 bg-[#1f2937]/95 p-1.5 shadow-[0_12px_32px_rgba(31,41,55,0.28)] backdrop-blur-md">
+        <div className="pointer-events-auto mx-auto flex max-w-[336px] items-center justify-between gap-1 rounded-full bg-[#1f2937] p-1.5 shadow-[0_10px_28px_rgba(31,41,55,0.24)]">
           {(
             [
               { id: "menu", label: "Menu", icon: UtensilsCrossed },

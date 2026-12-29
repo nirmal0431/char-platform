@@ -152,7 +152,7 @@ export function StaffApp() {
       setStatusMessage({
         type: "success",
         text: data.voucher_unlocked
-          ? `Visit added — voucher issued: ${data.issued_voucher?.reward_label} (${data.issued_voucher?.voucher_code})`
+          ? `Visit added. Voucher issued: ${data.issued_voucher?.reward_label} (${data.issued_voucher?.voucher_code})`
           : `+1 Visit recorded (${data.member.current_visits} of ${data.member.settings.visits_required} visits)`,
       });
     } catch {
@@ -282,7 +282,7 @@ export function StaffApp() {
 
   return (
     <div className="min-h-screen bg-[#f8f6f2] pb-12">
-      <header className="sticky top-0 z-30 border-b border-[#1f2937]/[0.08] bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#1f2937]/[0.08] bg-white">
         <div className="mx-auto flex max-w-lg items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2.5">
             <CharLogo size="sm" />
@@ -495,7 +495,7 @@ export function StaffApp() {
                       ? "Saving..."
                       : member.current_visits + 1 >=
                           member.settings.visits_required
-                        ? "+1 Visit — unlocks voucher"
+                        ? "+1 Visit (Unlocks voucher)"
                         : "+1 Visit"}
                   </span>
                 </button>

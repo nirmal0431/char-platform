@@ -239,8 +239,7 @@ export function MenuTab({
                   <h1 className="font-display text-xl font-semibold leading-none tracking-tight text-white">
                     CHAR
                   </h1>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#0f766e]/90 px-2 py-0.5 text-[10px] font-medium text-[#f0fdfa]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#99f6e4]" />
+                  <span className="rounded-full bg-[#0f766e] px-2 py-0.5 text-[10px] font-medium text-[#f0fdfa]">
                     Live
                   </span>
                 </div>
@@ -251,7 +250,7 @@ export function MenuTab({
             </div>
 
             <div className="shrink-0 text-right">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#1f2937] px-3 py-1 text-xs font-medium text-white">
                 <MapPin
                   className="h-3.5 w-3.5 shrink-0 text-[#fed7aa]"
                   strokeWidth={1.5}
@@ -268,17 +267,17 @@ export function MenuTab({
             </div>
           </div>
 
-          {/* Visit Offers Highlight Callout (taps straight to Offers tab) */}
+          {/* Solid High-Contrast Visit Offers Callout */}
           {loyaltyInfo.program_enabled && (
-            <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm">
+            <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-[#fed7aa] bg-[#fff7ed] px-4 py-3 text-[#1f2937]">
               <div className="min-w-0">
-                <p className="flex items-center gap-1.5 text-xs font-medium text-[#fed7aa]">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-[#b93815]">
                   <Gift className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                   <span>Beachfront Offers</span>
                 </p>
-                <p className="mt-0.5 text-sm font-semibold leading-snug text-white">
+                <p className="mt-0.5 text-sm font-semibold leading-snug text-[#1f2937]">
                   {loyaltyInfo.visits_required} visits →{" "}
-                  <span className="text-[#fed7aa]">
+                  <span className="text-[#b93815]">
                     {loyaltyInfo.reward_label}
                   </span>
                 </p>
@@ -286,7 +285,7 @@ export function MenuTab({
               <button
                 type="button"
                 onClick={onOpenOffers}
-                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-[#b93815] px-3.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#9a2d10]"
+                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-[#b93815] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#9a2d10]"
               >
                 <span>My pass</span>
                 <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.75} />

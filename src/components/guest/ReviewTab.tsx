@@ -294,7 +294,7 @@ export function ReviewTab({
               {copied ? (
                 <>
                   <Check className="h-4 w-4" strokeWidth={1.5} />
-                  <span>Copied — opening Google Reviews</span>
+                  <span>Copied. Opening Google Reviews</span>
                 </>
               ) : (
                 <>

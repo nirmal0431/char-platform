@@ -78,7 +78,7 @@ export function MenuManager() {
   function showPurge(cachePurge?: { mode?: string; ok?: boolean }) {
     if (!cachePurge) return;
     setPurgeBanner(
-      `Cloudflare Edge Cache purged (${cachePurge.mode || "mock"}) — live /menu updated.`
+      `Cloudflare Edge Cache purged (${cachePurge.mode || "mock"}). Live /menu updated.`
     );
   }
 
