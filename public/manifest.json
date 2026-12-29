@@ -1,0 +1,25 @@
+{
+  "name": "CHAR Staff Counter",
+  "short_name": "CHAR Staff",
+  "description": "Cashier counter PWA for CHAR Chennai — scan member QR codes, add visits, and redeem vouchers.",
+  "start_url": "/staff",
+  "scope": "/staff",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff7ed",
+  "theme_color": "#b93815",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
